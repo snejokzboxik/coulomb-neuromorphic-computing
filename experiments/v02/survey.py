@@ -36,4 +36,7 @@ if __name__=='__main__':
         ne=(20000+80000*q)*(d/40)**2
         pars.append([[1,2,4,8,16][int(5*n)],d,ne,40+110*f,500+3500*A,100+200*v,1])
     save('lhs',pars)
-
+    from scipy.stats import spearmanr
+    from summary import write,read
+    L=read('lhs')
+    write('sensitivity',['key','spearman'],[[k,spearmanr([float(r[k]) for r in L],[r['status']=='0.0' for r in L]).statistic] for k in ['N','d_um','ne','Hz','peak_V','dc_V']])

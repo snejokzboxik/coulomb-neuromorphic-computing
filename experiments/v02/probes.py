@@ -28,16 +28,3 @@ if __name__=='__main__':
         write('pulse','N deltaA delay status peak_um peak_T end_um'.split(),list(pool.map(pulse,jobs)))
         jobs=[[m,h,k] for m in ['step','ramp','impulse','am','phase','fm'] for h in [.25,1,2] for k in [8,20,60]]
         write('modulation','mode gain period status min_mm speed rmax zmin width_std_mm'.split(),list(pool.map(modulation,jobs)))
-    L=read('lhs')
-    write('sensitivity',['key','spearman'],[[k,spearmanr([float(r[k]) for r in L],[r['status']=='0.0' for r in L]).statistic] for k in ['N','d_um','ne','Hz','peak_V','dc_V']])
-    r=read('transfer')
-    rows=[]
-    for temp in ['0','296']:
-        for init in ['new','same']:
-            for k in ['shape','match_center','sorted','centered']:
-                def vec(tag):return np.array([float(i['MC']) for i in r if i['init']==init and i['temp']==temp and i['readout']==tag])
-                d=vec(k)-vec('labels')
-                ci=np.percentile(np.random.default_rng(71).choice(d,(20000,len(d))).mean(1),[2.5,97.5])
-                rows.append([temp,init,k,len(d),d.mean(),*ci])
-    write('paired','temp init readout seeds gain low high'.split(),rows)
-

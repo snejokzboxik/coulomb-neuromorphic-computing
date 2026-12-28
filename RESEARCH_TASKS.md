@@ -541,3 +541,108 @@ Resolve priority claims and document independent reproduction before any manuscr
 
 ### Dependencies
 #1, #5, #9, #15, #18, #21, #24
+
+
+## [WP1.4 · Validate finite-rod fields against measured electrode transfer functions](https://github.com/snejokzboxik/coulomb-neuromorphic-computing/issues/28)
+
+### Scientific objective
+Validate finite-rod fields against measured electrode transfer functions
+
+### Physical hypothesis
+The nominal five-electrode solution may shift the 2T band when the ends or shields change.
+
+### Method
+Compare measured harmonic coefficients, boundary-refined BEM and a second independent solver.
+
+### Required outputs
+Geometry residuals and uncertainty on radial curvature.
+
+### Completion criteria
+Archive boundary convergence and compare only against approved geometry.
+
+### Dependencies
+#4 and #25
+
+
+## [WP2.4 · Replicate memory transfer after crystal reloading](https://github.com/snejokzboxik/coulomb-neuromorphic-computing/issues/29)
+
+### Scientific objective
+Replicate memory transfer after crystal reloading
+
+### Physical hypothesis
+Permutation-invariant readout improves transfer after reloading at fixed feature count.
+
+### Method
+Repeat transfer.py with independently simulated clouds and blinded real images. Compare with matched tracking and direct digital features.
+
+### Required outputs
+Paired intervals on MC, IPC and NARMA with tracking failures.
+
+### Completion criteria
+Test new initial states, projection errors, label loss and shift in charge distribution.
+
+### Dependencies
+#6 and #7
+
+
+## [WP5.3 · Test the 2T phase bit under unsteady gas coupling](https://github.com/snejokzboxik/coulomb-neuromorphic-computing/issues/30)
+
+### Scientific objective
+Test the 2T phase bit under unsteady gas coupling
+
+### Physical hypothesis
+Frequency-dependent drag can move the locking band and spoil phase switching.
+
+### Method
+Compare local drag, Oseen sensitivity and frequency-dependent mobility across particle spacings. Separate external clock slip from intrinsic switching.
+
+### Required outputs
+Locking regions, hold errors, switching errors and observed shape amplitude.
+
+### Completion criteria
+Demonstrate multiple preparations and a fixed reference at both readout phases or record failure.
+
+### Dependencies
+#16 and #22
+
+
+## [WP3.3 · Disentangle input gain from trainable physical coupling](https://github.com/snejokzboxik/coulomb-neuromorphic-computing/issues/31)
+
+### Scientific objective
+Disentangle input gain from trainable physical coupling
+
+### Physical hypothesis
+Optimizing the encoder may explain the apparent effect of internal training.
+
+### Method
+Repeat gain-only, field-only and joint searches on matched budgets and held-out devices. Include nonzero measurement noise.
+
+### Required outputs
+Ablation curves and paired generalization errors.
+
+### Completion criteria
+Report comparison with a fixed physical network and digital nonlinear regression with input scale controlled.
+
+### Dependencies
+#10 and #11
+
+
+## [WP6.3 · Reassess the 512-particle cluster under finite-size and fluid effects](https://github.com/snejokzboxik/coulomb-neuromorphic-computing/issues/32)
+
+### Scientific objective
+Reassess the 512-particle cluster under finite-size and fluid effects
+
+### Physical hypothesis
+Survival in short trajectories can overstate usable capacity for dense loads.
+
+### Method
+Repeat aperture and big runs with independent loading, longer windows, denser time steps, image forces and gas coupling.
+
+### Required outputs
+Loss curves, exposure limits and memory versus tracking budget.
+
+### Completion criteria
+Classify preparation overlap separately from later collisions and out-of-map exits.
+
+### Dependencies
+#19 and #20

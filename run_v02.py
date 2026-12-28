@@ -23,7 +23,7 @@ if __name__=='__main__':
     elif part not in ('all','field'):
         # Resolve dependencies from fresh field solutions.
         stages[part]=stages['field']+stages[part]
-        if part=='memory':stages[part].insert(2,'stability')
+        if part in ('phase','memory'):stages[part].insert(2,'stability')
     (root/'environment.txt').write_bytes(subprocess.check_output([sys.executable,'-m','pip','freeze']))
     (root/'python.txt').write_text(sys.version.split()[0])
     (root/'sources.json').write_text(json.dumps({p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*.py')},indent=2))
@@ -40,3 +40,4 @@ if __name__=='__main__':
                 print('Review numeric or formatting differences in',p.name)
         assert len(list((root/'figures/v02').glob('*.png')))==13
     print('Completed',part,'in',root.name)
+

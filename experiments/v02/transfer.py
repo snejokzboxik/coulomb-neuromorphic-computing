@@ -28,4 +28,16 @@ def run(par):
 jobs=[[8,i,k,s,t] for i in range(101,121) for k in ['same','new'] for s,t in [(0,0),(.5,296)]]
 with ThreadPoolExecutor(6) as pool:res=list(pool.map(run,jobs))
 write('transfer','N seed init sigma temp readout status MC IPC2 XOR parity N2 N5 N10'.split(),sum(res,[]))
+if __name__=='__main__':
+    from summary import read
+    r=read('transfer')
+    rows=[]
+    for temp in ['0','296']:
+        for init in ['new','same']:
+            for k in ['shape','match_center','sorted','centered']:
+                def vec(tag):return np.array([float(i['MC']) for i in r if i['init']==init and i['temp']==temp and i['readout']==tag])
+                d=vec(k)-vec('labels')
+                ci=np.percentile(np.random.default_rng(71).choice(d,(20000,len(d))).mean(1),[2.5,97.5])
+                rows.append([temp,init,k,len(d),d.mean(),*ci])
+    write('paired','temp init readout seeds gain low high'.split(),rows)
 
