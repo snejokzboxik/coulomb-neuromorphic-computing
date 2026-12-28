@@ -29,12 +29,25 @@ def drive(n,A=2300.,f=80.,dc=260.):
     return np.tile(np.array([A,f,dc,0.,0.,0.,0.],float),(n,1))
 @njit(cache=True,nogil=True)
 def evolve(G,P,X,S,ref,steps=64,drag=1,flow=0.,coupling=1.,temp=0.,seed=0,phase=0.,samples=1):
+    if steps<=0 or samples<=0 or steps%samples or ref<=0:
+        raise ValueError("positive ref and integer sampling stride required")
+    if len(S)==0 or S.shape[1]!=7 or len(P)==0 or P.shape[1]!=4 or X.shape!=(len(P),6):
+        raise ValueError("expected nonempty schedule (T,7), particles (N,4), states (N,6)")
     n=len(P);x=X.copy();a=np.zeros((n,3));u=np.zeros(5)
     y=np.zeros((len(S)*samples,n,6));dt=1/(ref*steps)
     lo=100.;peak=0.;radius=0.;bottom=10.;status=0
     if temp>0:np.random.seed(seed)
+    right=np.zeros(5)
     for it in range(len(S)*steps+1):
-        idx=min(it//steps,len(S)-1)
+        # Complete the left interval before applying a new command.
+        idx=max(0,(it-1)//steps)
+        boundary=0<it<len(S)*steps and it%steps==0
+        if boundary:
+            A,f,dc,dx,dy,ph,ez_right=S[idx+1]
+            rf=A*cos(phase);neg=-A*cos(phase+ph)
+            right[0]=rf+dx;right[1]=neg+dy;right[2]=rf-dx;right[3]=neg-dy;right[4]=dc
+        else:
+            ez_right=0.
         A,f,dc,dx,dy,ph,ez=S[idx]
         rf=A*cos(phase);neg=-A*cos(phase+ph)
         u[0]=rf+dx;u[1]=neg+dy;u[2]=rf-dx;u[3]=neg-dy;u[4]=dc
@@ -61,6 +74,12 @@ def evolve(G,P,X,S,ref,steps=64,drag=1,flow=0.,coupling=1.,temp=0.,seed=0,phase=
             if status:break
         if status:break
         for i in range(n):
+            delta=np.zeros(3)
+            if boundary:
+                Enew=field(x[i,0],x[i,1],x[i,2],right,G)
+                Eold=field(x[i,0],x[i,1],x[i,2],u,G)
+                for b in range(3):
+                    delta[b]=1e6*(P[i,1]/P[i,0])*(Enew[b]-Eold[b]+(ez_right-ez if b==2 else 0.))
             r=0.
             for b in range(3):r+=(x[i,b+3]-(flow if b==0 else 0))**2
             speed=sqrt(r)*.001;peak=max(peak,speed)
@@ -76,9 +95,9 @@ def evolve(G,P,X,S,ref,steps=64,drag=1,flow=0.,coupling=1.,temp=0.,seed=0,phase=
                 if temp>0 and it>0:v+=sqrt(2*P[i,3]*1.380649e-23*temp*dt/P[i,0])*1e3*np.random.randn()
                 if it>0 and it%(steps//samples)==0:
                     t=it//(steps//samples)-1;y[t,i,b]=x[i,b];y[t,i,b+3]=v
-                v+=dt*.5*(acc-gamma*v)
+                v+=dt*.5*(acc+delta[b]-gamma*v)
                 x[i,b]+=dt*v;x[i,b+3]=v
-        if it<len(S)*steps:phase+=2*pi*f*dt
+        if it<len(S)*steps:phase+=2*pi*S[it//steps,1]*dt
     if status:y[(max(0,it-1))//(steps//samples):]=np.nan
     return y,np.array([status,it/steps,lo,peak,radius,bottom,phase])
 

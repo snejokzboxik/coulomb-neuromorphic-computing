@@ -10,10 +10,10 @@ def schedule(u,A=2500.,f=80.,dc=260.,mode='dip',gain=1.,bias=0.):
     if mode=='hom':S[:,6]=.5*gain*u
     if mode=='second':S[:,4]+=5*gain*u
     return S
-def response(G,P,u,steps=48,seed=13,start=None,samples=1,flow=0.,noise=0.,drag=1,**kwargs):
+def response(G,P,u,steps=48,seed=13,start=None,samples=1,flow=0.,noise=0.,drag=1,thermal_seed=None,**kwargs):
     S=schedule(u,**kwargs);f=kwargs.get('f',80.)
     if start is None:start=initial(len(P),center(G,P,S[0,2]),seed)
-    return evolve(G,P,start,S,f,steps,drag,flow,1.,noise,seed,0.,samples)
+    return evolve(G,P,start,S,f,steps,drag,flow,1.,noise,seed if thermal_seed is None else thermal_seed,0.,samples)
 def scales(X):
     x=X-X.mean(0)
     h=np.linalg.eigvalsh(x.T@x/len(x))
