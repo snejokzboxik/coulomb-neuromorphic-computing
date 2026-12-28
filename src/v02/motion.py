@@ -78,8 +78,9 @@ def evolve(G,P,X,S,ref,steps=64,drag=1,flow=0.,coupling=1.,temp=0.,seed=0,phase=
                     t=it//(steps//samples)-1;y[t,i,b]=x[i,b];y[t,i,b+3]=v
                 v+=dt*.5*(acc-gamma*v)
                 x[i,b]+=dt*v;x[i,b+3]=v
-        phase+=2*pi*f*dt
+        if it<len(S)*steps:phase+=2*pi*f*dt
     if status:y[(max(0,it-1))//(steps//samples):]=np.nan
     return y,np.array([status,it/steps,lo,peak,radius,bottom,phase])
+
 
 
