@@ -62,4 +62,3 @@ class Audit(unittest.TestCase):
         for state in (y,z):
             self.assertAlmostEqual(state[0,2],2.-9810.*.01**2/2)
             self.assertAlmostEqual(state[0,5],-98.1)
-

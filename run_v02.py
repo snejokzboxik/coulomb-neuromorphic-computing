@@ -10,7 +10,7 @@ if __name__=='__main__':
     spec=json.loads(cfg.read_text())
     stages=spec['stages']
     if part=='extensions':
-        stages[part]=['pnn_extended','snn_excitable']
+        stages[part]=['pnn_extended','snn_excitable','audit_pulses','audit_snn40','audit_atlas','audit_snn50','audit_onn','audit_boundary']
     if part not in list(stages)+['all','check']:raise ValueError(part)
     root=R/'runs'/sys.argv[1]
     root.mkdir(parents=True,exist_ok=False)
@@ -36,7 +36,13 @@ if __name__=='__main__':
         script=root/('src' if name=='field' else 'experiments')/'v02'/f'{name}.py'
         print(name,flush=True)
         with (root/(name+'.log')).open('w',encoding='utf8') as fp:
-            subprocess.run([sys.executable,'-X','utf8',str(script)],cwd=root,env=env,stdout=fp,check=True)
+            args = []
+            if name == 'audit_atlas':
+                shutil.copy2(R/'data/audit_v02/candidates.csv',out/'candidates.csv')
+                args = [str(out/'candidates.csv')]
+            if name == 'audit_boundary':
+                args = [str(out/'boundary.csv')]
+            subprocess.run([sys.executable,'-X','utf8',str(script),*args],cwd=root,env=env,stdout=fp,check=True)
         if name=='verify':shutil.copy2(root/'verify.log',out/'hydro.txt')
     if part in ('all','results','check'):
         for p in out.glob('summary*.csv'):
