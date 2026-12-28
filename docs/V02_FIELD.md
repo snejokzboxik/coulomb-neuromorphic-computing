@@ -23,3 +23,13 @@ An independent finite-element solver (`experiments/v02/fem_validate.py`, optiona
 - **Downstream dynamics** on the `p = 4` FEM potential spline: equilibrium height `z0 = 1.7342 mm` (vs `1.7353 mm`, `0.062%`), `N = 8` 2T phase-slip switching at `2343.75 V` yields `proj_hold = +1.0000`, `proj_slip = -1.0000`, and `N = 8` causal reservoir (`5 seeds`) gives `MC₁₀ = 5.640` (vs `5.788`), `IPC₂ = 3.258` (vs `3.251`) and `NARMA10 = 0.472` (vs `0.459`).
 
 Tables: `data/v02/fem_convergence.csv`, `fem_vs_bem.csv`, `fem_harmonics.csv`, `fem_dynamics.csv`. Figure: `figures/v02/14_fem_validation.{png,svg}`.
+
+### Local sharp-edge refinement (`fem_edge_refine.py`)
+
+Three additional curved meshes refine the sharp circular rims directly (cap top rim at `z = 0, r = 1.4 mm` down to `25 µm`, rod end rims down to `45 µm`, active interior cylinder `r = 2.0 mm, z ∈ [0.25, 4.25] mm` down to `300 µm`):
+
+- `edge_p3_35um_inner035` (`p=3`, 648k DOFs): `Ez(0.4) = 0.46796`, `Ez(1.2) = 0.30885`, `K_RF(1.2) = 0.12867`.
+- `edge_p3_25um_inner030` (`p=3`, 752k DOFs): `Ez(0.4) = 0.46798`, `Ez(1.2) = 0.30888`, `K_RF(1.2) = 0.12864`; 100-point max diff vs `bem_fine` is `0.55%` (`cap`), `0.76%` (`dipole`), `0.81%` (`RF`), mean `0.18% / 0.52% / 0.68%`.
+- `edge_p4_60um_inner055` (`p=4`, 1.23M DOFs): `Ez(0.4) = 0.46800`, `Ez(1.2) = 0.30886`, `K_RF(1.2) = 0.12860`; 100-point max diff vs `bem_fine` is `0.61% / 0.80% / 0.80%`.
+
+Refining the sharp cap rim to `25 µm` shifts `Ez(0.4 mm)` by only `0.19%` relative to `open_p4_h080_R120`, confirming full interior convergence (`data/v02/fem_edge_refined.csv`).

@@ -56,26 +56,22 @@ def main():
     a.set(xlabel="Discretization (BEM / FEM)", ylabel="Value at z = 1.2 mm", title="Field convergence", ylim=(0.08, 0.34))
     a.legend(fontsize=6.5, ncol=2, loc="center right", frameon=False)
 
-    # Panel (b): Interior 100-point relative field difference vs bem_fine & bem_nominal
+    # Panel (b): Interior 100-point relative field difference vs bem_fine & edge-refined FEM
     vs = rd("fem_vs_bem")
+    er = rd("fem_edge_refined")
     chans = ["cap", "dipole", "RF"]
     labels = ["Cap", "Dipole", "RF"]
     x = np.arange(len(chans))
-    w = 0.26
-    for i, (bc, lab, col) in enumerate([
-        ("bem_nominal", "vs BEM nom. (mean)", "#1e5a83"),
-        ("bem_fine", "vs BEM fine (mean)", "#16816a"),
-        ("bem_fine", "vs BEM fine (max)", "#b6411e"),
+    w = 0.25
+    for i, (lab, col, vals) in enumerate([
+        ("p=4 vs fine (mean)", "#1e5a83", [float(next(r["rel_diff_pct"] for r in vs if r["kind"] == "interior100_mean" and r["bem_case"] == "bem_fine" and r["channel"] == ch)) for ch in chans]),
+        ("edge 25 µm (mean)", "#16816a", [float(next(r["edge_val_or_mean_pct"] for r in er if r["case"] == "edge_p3_25um_inner030" and r["metric"] == f"int100_{ch}")) for ch in chans]),
+        ("edge 25 µm (max)", "#b6411e", [float(next(r["prev_p4_or_max_pct"] for r in er if r["case"] == "edge_p3_25um_inner030" and r["metric"] == f"int100_{ch}")) for ch in chans]),
     ]):
-        kind = "interior100_max" if "max" in lab else "interior100_mean"
-        vals = [
-            float(next(r["rel_diff_pct"] for r in vs if r["kind"] == kind and r["bem_case"] == bc and r["channel"] == ch))
-            for ch in chans
-        ]
         b.bar(x + (i - 1) * w, vals, width=w * 0.92, label=lab, color=col)
     b.set_xticks(x, labels)
-    b.set(ylabel="|ΔE| / |E| (%)", title="Interior pts (p=4 FEM)", ylim=(0, 1.6))
-    b.legend(fontsize=6.5, frameon=False)
+    b.set(ylabel="|ΔE| / |E| (%)", title="Interior pts vs BEM fine", ylim=(0, 1.15))
+    b.legend(fontsize=6.3, frameon=False)
 
     # Panel (c): Downstream physics comparison (BEM vs FEM)
     dyn = {r["metric"]: r for r in rd("fem_dynamics")}
