@@ -1,0 +1,6 @@
+task,condition,valid_n,success_n,success_frac,random_baseline
+M4_hopfield_recall,"1-bit error, 296K",24,14,0.5833333333333334,0.125
+M4_maxcut_ring4,adiabatic 296K,30,30,1.0,0.125
+M4_maxcut_diamond4,adiabatic 296K,25,19,0.76,0.125
+M4_maxcut_weighted4,adiabatic 296K,25,23,0.92,0.125
+M4_maxcut_K4,adiabatic 296K,29,22,0.7586206896551724,0.375
