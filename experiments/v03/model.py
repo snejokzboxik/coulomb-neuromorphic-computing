@@ -106,7 +106,7 @@ def loss(task,pred,y):
     return float(np.mean(pred.argmax(1)!=y))
 
 def fit(task,X,Y):
-    T=Y[0][:,None] if task=='regression' else np.eye(3 if task=='sectors' else 2)[Y[0].astype(int)]
+    T=Y[0][:,None] if task=='regression' else np.eye(10 if task=='digits' else 3 if task=='sectors' else 2)[Y[0].astype(int)]
     m=X[0].mean(0)
     sd=np.maximum(X[0].std(0),1e-9)
     z=[(x-m)/sd for x in X]
