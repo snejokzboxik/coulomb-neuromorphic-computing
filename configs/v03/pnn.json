@@ -1,0 +1,1 @@
+{"run":"pnn03a","threads":6,"counts":[1,2,4,8],"pilot":[1,2,3,4],"confirm_start":100,"confirm_count":30,"steps":48,"prep":100,"train":128,"valid":64,"test":192,"sigma_um":0.5,"temp_K":296,"budget":6,"tasks":["xor","moons","rings","spirals","sectors","regression","wave"]}
