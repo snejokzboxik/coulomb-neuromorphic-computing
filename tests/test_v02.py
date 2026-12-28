@@ -57,4 +57,17 @@ class VerticalModel(unittest.TestCase):
         self.assertEqual(len(read('regimes')),2001)
         self.assertEqual(len(read('transfer')),400)
         self.assertEqual(len(read('big')),15)
+    def test_fem_validation(self):
+        conv=read('fem_convergence')
+        vs=read('fem_vs_bem')
+        harm=read('fem_harmonics')
+        dyn={r['metric']:r for r in read('fem_dynamics')}
+        self.assertEqual(len(conv),48)
+        self.assertEqual(len(harm),12)
+        for r in vs:
+            if r['kind']=='interior100_mean' and r['bem_case']=='bem_fine':
+                self.assertLess(float(r['rel_diff_pct']),1.0)
+        self.assertLess(float(dyn['equilibrium_z0']['rel_diff_pct']),0.2)
+        self.assertLess(float(dyn['2T_proj_slip']['fem']),-0.95)
+        self.assertGreater(float(dyn['rc_MC10']['fem']),5.0)
 

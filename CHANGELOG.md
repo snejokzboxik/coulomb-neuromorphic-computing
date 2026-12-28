@@ -1,5 +1,9 @@
 # Change log
 
+## Unreleased
+
+- Added independent high-order curved 3D FEM electrostatic validation (`experiments/v02/fem_validate.py`, `experiments/v02/fem_plot.py`, `requirements-fem.txt` pinning `ngsolve==6.2.2608`), four comparison tables (`data/v02/fem_*.csv`), figure `14_fem_validation.{png,svg}` and `test_fem_validation` in `tests/test_v02.py`. Verified `0.25–0.74%` mean interior field agreement vs `bem_fine`, `0.062%` equilibrium `z₀` match, identical 2T phase-slip switching (`-1.000`) and consistent `N = 8` RC capacity (`MC₁₀ = 5.64` vs `5.79`, `IPC₂ = 3.26` vs `3.25`).
+
 ## [v0.2-numerical-study](https://github.com/snejokzboxik/coulomb-neuromorphic-computing/tree/v0.2-numerical-study)
 
 - Replaced the ideal sector approximation with a five-electrode boundary-collocation electrostatic solver for the vertical four-rod quadrupole geometry and SiO₂ atmospheric-air scale from Rybin et al., Phys. Rev. A 112, 033501 (2025), preserving all v0.1 pilot data unchanged.

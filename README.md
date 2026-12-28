@@ -15,7 +15,7 @@ Branch and tag `v0.2-numerical-study` move from the v0.1 sector pilot to a bound
 - **Oscillatory phase bit (Track C) & spiking (Track D):** At N = 8, 55 Hz, a 2T orbit switches sign cleanly across 188/188 phase-slip tests under local drag, shifts and recovers under Oseen sensitivity (2425–2450 V), yet degrades sharply at ≥1% diameter dispersion (2/24 pass without retuning). No complete spiking neuron cycle (reset and refractoriness) was found.
 - **Scaling and robustness:** With 8 tracked particles at 3400 V / 285 V DC, MC₁₀ drops from 7.67 (N = 8) to 2.32 (N = 512). Frozen readouts collapse under ≥1% particle dispersion, while refitting recovers much of the capacity except under camera noise.
 
-Read the [V0.2 Russian report](reports/V02_RU.md), [geometry and field provenance](docs/V02_FIELD.md), [protocol and data dictionary](docs/V02_PROTOCOL.md), [V0.2 literature notes](literature/V02_REVIEW_RU.md) and [13 multi-panel figures](figures/v02).
+Read the [V0.2 Russian report](reports/V02_RU.md), [geometry and field provenance](docs/V02_FIELD.md), [protocol and data dictionary](docs/V02_PROTOCOL.md), [V0.2 literature notes](literature/V02_REVIEW_RU.md) and [14 multi-panel figures](figures/v02). An independent high-order curved 3D FEM cross-check (`ngsolve==6.2.2608`, `requirements-fem.txt`, `experiments/v02/fem_validate.py`) agrees with `bem_fine` within `0.25–0.74%` mean field difference on 100 interior points and reproduces `z₀`, 2T switching (`-1.000`) and `N = 8` reservoir capacity (`MC₁₀ = 5.64` vs `5.79`, `IPC₂ = 3.26` vs `3.25`).
 
 ## Reproduce V0.2 and v0.1 from a fresh checkout
 

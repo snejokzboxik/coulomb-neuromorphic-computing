@@ -12,3 +12,14 @@ Single-layer boundary integral with kernel 1/r, collocated at panel centres. Unk
 
 The RF curvature column in bem.csv estimates −Ex/x at x=10 µm for unit peak. For the asymmetric shifted rod it includes a dipole divided by x and cannot be read as a Hessian. Fourier coefficients refer to azimuth on circles at fixed height. At 1.74 mm, r=0.25 mm the quadrupole amplitude is about 68.4% of the ideal hyperbolic value at equal electrode voltage. The sixth harmonic rises from 0.001% of the second at this radius to 6.31% at 2.25 mm. Neither the scale nor the outer potential is captured by an uncalibrated ideal quadrupole.
 
+
+## Independent curved 3D FEM cross-check (NGSolve)
+
+An independent finite-element solver (`experiments/v02/fem_validate.py`, optional dependency `requirements-fem.txt` pinning `ngsolve==6.2.2608`) models the exact five cylindrical conductors in OpenCASCADE with curved tetrahedral elements up to polynomial order `p = 4` (111,463 elements, 1,235,832 DOFs), static condensation, BDDC preconditioning and an asymptotic Robin outer boundary ($\partial_n \phi + \phi / R_{\text{out}} = 0$, $R_{\text{out}} = 40, 80, 120$ mm), plus grounded cylindrical housings (`box = 15, 30` mm).
+
+- **100 interior test points** (`open_p4_h080_R120` vs `bem_fine`, 5864 panels): mean relative field differences are `0.25%` (`cap`, max `0.81%`), `0.59%` (`dipole`, max `1.10%`) and `0.74%` (`RF`, max `1.24%`).
+- **Axial symmetric stencils** (`Ez_cap` via central potential difference, `RF` curvature via 4-point potential difference): mean relative differences vs `bem_fine` are `0.34%` (max `0.78%`) and `0.69%` (max `0.89%`).
+- **Azimuthal harmonics** (`z = 1.74 mm`): `c2/c2_hyp` at `r = 0.25 mm` is `67.8%` (FEM) vs `68.4%` (BEM); `c6/c2` at `r = 2.25 mm` is `6.30%` (FEM) vs `6.31%` (BEM).
+- **Downstream dynamics** on the `p = 4` FEM potential spline: equilibrium height `z0 = 1.7342 mm` (vs `1.7353 mm`, `0.062%`), `N = 8` 2T phase-slip switching at `2343.75 V` yields `proj_hold = +1.0000`, `proj_slip = -1.0000`, and `N = 8` causal reservoir (`5 seeds`) gives `MC₁₀ = 5.640` (vs `5.788`), `IPC₂ = 3.258` (vs `3.251`) and `NARMA10 = 0.472` (vs `0.459`).
+
+Tables: `data/v02/fem_convergence.csv`, `fem_vs_bem.csv`, `fem_harmonics.csv`, `fem_dynamics.csv`. Figure: `figures/v02/14_fem_validation.{png,svg}`.

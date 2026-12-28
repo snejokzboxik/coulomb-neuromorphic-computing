@@ -1,0 +1,3 @@
+# Optional high-order 3D curved FEM validation stack (not required for CI smoke tests).
+-r requirements.txt
+ngsolve==6.2.2608
