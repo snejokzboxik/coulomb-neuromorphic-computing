@@ -1,0 +1,32 @@
+{
+  "accuracy_changes": {},
+  "tasks": {
+    "xor": {
+      "max_delta_z_over_L": 0.0,
+      "min_distance_over_L": 0.9984124889025875,
+      "max_radius_over_L": 0.6446586033698081
+    },
+    "rings": {
+      "max_delta_z_over_L": 0.0,
+      "min_distance_over_L": 0.978008319883229,
+      "max_radius_over_L": 0.5651782188656123
+    },
+    "and": {
+      "max_delta_z_over_L": 0.0,
+      "min_distance_over_L": 0.9999912519973849,
+      "max_radius_over_L": 0.6267581758085186
+    },
+    "or": {
+      "max_delta_z_over_L": 0.0,
+      "min_distance_over_L": 0.9897793351020227,
+      "max_radius_over_L": 0.6338603768159808
+    },
+    "moons": {
+      "max_delta_z_over_L": 0.0,
+      "min_distance_over_L": 0.9793909132299705,
+      "max_radius_over_L": 0.5791789635414911
+    }
+  },
+  "max_floquet_delta": 0.0,
+  "plots": 10
+}

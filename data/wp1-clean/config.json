@@ -1,0 +1,38 @@
+{
+  "diameter_m": 0.00003,
+  "density_kg_m3": 3950,
+  "charge_C": 6e-14,
+  "eta_Pa_s": 0.0000182,
+  "frequency_Hz": 180,
+  "R_m": 0.003,
+  "omega_s": 80,
+  "input_gain": 0.36,
+  "threshold_L": 0.95,
+  "split": [
+    512,
+    256,
+    1000
+  ],
+  "seeds": [
+    12,
+    23,
+    34
+  ],
+  "steps": 64,
+  "periods": 90,
+  "average_periods": 6,
+  "initial": [
+    0.86,
+    0
+  ],
+  "bounds": [
+    [
+      0.84,
+      1.12
+    ],
+    [
+      -0.32,
+      0.32
+    ]
+  ]
+}

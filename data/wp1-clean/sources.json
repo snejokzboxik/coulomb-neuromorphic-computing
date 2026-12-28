@@ -1,0 +1,17 @@
+{
+  "run.py": "6d10e744acfb75abe20c12deec19a39bc652f72c985eddf6a9f2b45494fdc7b5",
+  "src/model.py": "8e6eae585dcb4ef0b6bb0aee96fbf29eab35085f3b6e01e87b8b7c440815cf30",
+  "benchmarks/bench.py": "e4d1fda807e8becdbf7dd35f9a7974fa2c3ab3e350b72032cf77b9cdc67b697c",
+  "benchmarks/controls.py": "001a7579f95f4f21e4924d98af9e1de25863eb7343f1c5f2040d766ab23388b4",
+  "benchmarks/transfer.py": "f66f231628c9d48e8e5a36056595f54cfffb84025037ca428531aa27d5f1d405",
+  "experiments/dynamic.py": "0d844a99ac60809506119a0696e86eb21115816c45da978652336af3e1219a11",
+  "experiments/extra.py": "2f3080954be396a291f8ae1ea463c705fb68cfc8a080c16732b9a2f16a95fb07",
+  "experiments/figures.py": "72daa2ac4bf229a2a7b3d895aef23db6507eed84dccd014d2a75ae292747cf50",
+  "experiments/refine.py": "5d82d4801068d14b7d1d5b0ba2ff87b975103ba2229f997a4e46f902e3394a9d",
+  "experiments/render.py": "77da77b2885357ad067579961e1dc921d5e5a03b21f52ae6c27472a42e5030b6",
+  "experiments/scale.py": "4eea09fc75fd16ac01ed938b4f66acfd4fbd322877c79be9c53bc596e3395a61",
+  "experiments/switch.py": "0fbeada5fa7243dcfd0d276ef51d83a109954739d628364f2dee1ce3c83368ef",
+  "experiments/validate.py": "8c2ccd89f97600a9532b75ecc6ae95cdeea4732b41974474a87631dd3af48e83",
+  "tests/audit.py": "c1181a9108fa915108b4b973e7701f7bf741719542f83492d77c26136e762783",
+  "tests/compare.py": "a94988d2ce88b1bcb860932de162864f8c5fc779741a28cc850b750e5ca3e003"
+}

@@ -1,0 +1,7 @@
+# Data and provenance
+
+- [pilot/raw](pilot/raw) and [pilot/processed](pilot/processed) contain the tagged arrays and summaries. Historical paths raw/ and data/ in Russian reports map to these two directories. The [data dictionary](../docs/NUMERICAL_VALIDATION.md) documents units, fields and failure treatment. Load NumPy files with allow_pickle=False.
+- [wp1-clean](wp1-clean) records the clean replay, including a separate copy of the only differing table. See [comparison notes](../reports/REPRODUCTION.md).
+- [temporal-example](temporal-example) contains a separate exploratory run. The suffixes 0, 1 and 2 denote training, validation and test. Each stream contains input u, target, states, controls and min/max separation in L. Model files contain predictions, ridge indices and unclipped R². See [protocol](../docs/TEMPORAL.md).
+
+The pilot JSON records the run settings. Constants and seeds for supplementary sweeps remain in the corresponding historical Python scripts. A new parameter choice requires a versioned script and matching configuration. Do not edit a published run. For the temporal example the JSON is read directly. Large downstream datasets should be regenerated from scripts or stored externally with documented access rights and a checksum.

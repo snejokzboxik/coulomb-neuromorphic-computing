@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Cite the pilot tag for the original numerical data. For subsequent work include the commit and run identifier."
+title: "Coulomb neuromorphic computing"
+type: software
+authors:
+  - name: "Coulomb neuromorphic computing contributors"
+repository-code: "https://github.com/snejokzboxik/coulomb-neuromorphic-computing"
+abstract: "Simulations of charged microparticles in atmospheric air for reservoir computing and trainable physical networks. No experimental validation is claimed."
+keywords:
+  - Coulomb crystals
+  - physical neural networks
+  - reservoir computing

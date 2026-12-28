@@ -1,34 +1,47 @@
-# Диссипативные кулоновские кристаллы в воздухе
+# Coulomb neuromorphic computing
 
-Начните с [отчёта с рисунками](REPORT_RU.html) или [версии Markdown](RESULTS_RU.md). Главный результат — вычислительная проверка программируемого элемента из пары частиц. Все числа относятся к модели. Экспериментальное подтверждение отсутствует.
+[Russian guide](README_RU.md) · [Roadmap](ROADMAP.md) · [Research tasks](RESEARCH_TASKS.md) · [Pilot report in Russian](reports/RESULTS_RU.md)
 
-|Материал|Содержание|
-|---|---|
-|[Литература](LITERATURE_REVIEW.md), [BibTeX](references.bib), [новизна](NOVELTY_ANALYSIS.md)|таблица и ограничения библиографического поиска|
-|[Модель](PHYSICAL_MODEL.md)|масштабы, уравнения и якобиан|
-|[Архитектуры](NEUROMORPHIC_ARCHITECTURES.md)|механический классификатор, импульсы и фазы|
-|[Валидация](NUMERICAL_VALIDATION.md)|независимый интегратор, сходимость, словарь файлов|
-|[Прототип](FEASIBILITY_REPORT.md)|заряды, поля и экспериментальные критерии|
-|[Решение по Letter](LETTER_OUTLINE.md)|какие данные ещё нужны|
+How do dissipation, particle interactions and electrical control shape computation in atmospheric air? We study classical charged microspheres in parametrized, Laplace-compatible fields. The electrode design awaits experimental review.
 
-## Повторение
+**Numerical research only.** The [v0.1 pilot](https://github.com/snejokzboxik/coulomb-neuromorphic-computing/tree/v0.1-pilot-study) tested two tunable field coefficients with a fixed optical threshold. Nominal XOR and rings reached 1000/1000 each, but a simple digital quadratic baseline matched both. With 1% diameter dispersion, rings fell to 72.25% in 400 trials. No laboratory performance or computational advantage has been established.
 
-Проверенные версии для Python 3.12.10 перечислены в requirements.txt. В отдельной копии проекта из корневого каталога выполните
+## Two main research tracks
 
-~~~powershell
+- **Physical reservoir computing.** Hold internal dynamics fixed, drive continuously, train a readout and measure causal memory and prediction. The [temporal example](docs/TEMPORAL.md) is provisional.
+- **Trainable physical neural networks.** Optimize electrical controls and measure changes in the mechanical response. Compare with fixed dynamics, digital controls and transfer to new configurations.
+
+Spiking and oscillatory systems are secondary. The [field model](docs/PHYSICAL_MODEL.md) and [validation notes](docs/NUMERICAL_VALIDATION.md) describe the pilot assumptions.
+
+## Reproduce from a fresh checkout
+
+Use Python 3.12 and a virtual environment. Activate it with `.venv\Scripts\Activate.ps1` in PowerShell or `source .venv/bin/activate` on Linux or macOS after the third command.
+
+~~~sh
+git clone https://github.com/snejokzboxik/coulomb-neuromorphic-computing.git
+cd coulomb-neuromorphic-computing
+python -m venv .venv
+# Activate the environment here
 python -m pip install -r requirements.txt
-python run.py
+python -m unittest discover -s tests -v
+python run.py reproduction01
+python benchmarks/temporal.py
 ~~~
 
-Сценарий перезаписывает расчётные файлы. Интернет при вычислениях не нужен. Для быстрой проверки имеющихся результатов запустите python audit.py, для построения графиков python figures.py и затем python render.py. Файлы в metadata получены от Crossref, python refs.py пересобирает references.bib из локальных записей и supplement.bib. Если запись отсутствует, этот отдельный скрипт использует curl.exe и сеть.
+Use the root runner for the pilot. It executes each historical stage in a **new** directory under runs/, including raw arrays, control scores, logs, all three plot formats and comparison.json. An existing run ID fails safely. The generated HTML combines archived prose with regenerated plots. Consult the comparison file for deviations. The temporal command reserves runs/temporal-example and refuses to overwrite it. Run from a fresh checkout for another copy. See [data provenance](data/README.md) and [clean-run checks](reports/REPRODUCTION.md).
 
-config.json фиксирует номинальные параметры и протокол. run.py сверяет основные физические константы и границы оптимизации. Исполняемые определения находятся в model.py и bench.py. Для изменения модели их нужно синхронизировать с конфигурацией. Физические и случайные параметры дополнительных проверок заданы непосредственно в соответствующих скриптах. Скрипты extra, switch и transfer порождают варианты правой части из исходного кода общего интегратора с помощью inspect. При изменении его форматирования проверьте подстановки.
+|Path|Contents|
+|---|---|
+|[src](src)|RF pair physics and continuous-state reservoir|
+|[experiments](experiments)|Many-body dynamics, parameter scans, validation and plotting|
+|[benchmarks](benchmarks)|Classification, controls, transfer and temporal tasks|
+|[notebooks](notebooks)|Read-only exploration of archived arrays|
+|[configs](configs)|Reference parameters and temporal settings|
+|[data](data)|Archived pilot, compact reproduction checks and provisional benchmark outputs|
+|[figures](figures)|Ten pilot figures in PNG and SVG|
+|[tests](tests)|Unit tests, audit and comparison|
+|[docs](docs)|Physical assumptions and protocols|
+|[literature](literature)|Review, novelty assessment and BibTeX|
+|[reports](reports)|Pilot report, feasibility and reproduction notes|
 
-- bench.py создаёт выборки, оптимизирует параметры и проверяет возмущения. raw содержит начальные и итоговые данные, data — таблицы и сводки.
-- scale.py минимизирует энергию и считает спектры. validate.py проверяет DOP853, Флоке, энергию и LHS. dynamic.py моделирует ансамбли, switch.py — переключение и проверку производных.
-- extra.py решает задачу с секторной границей RF и проверяет калибровку. transfer.py переносит настройки на большие ансамбли. controls.py проверяет потоковый режим и случайные настройки. refine.py уменьшает шаг.
-- figures.py создаёт десять составных рисунков в трёх форматах. В 01 объединены устройство и стенд, в 06 отклик и обучение, в 07 бенчмарки и контроли. 10 посвящён импульсам и фазам. NumPy и SciPy обеспечивают линейную алгебру и независимые решатели, Numba ускоряет шаги по времени и парные силы. При смене библиотек и числа потоков близкие минимумы кластеров могут различаться.
-
-## Что осталось открытым
-
-Проведены численные эксперименты по всем трём направлениям с разной глубиной. Нет физического стенда, полного поля конечных DC-электродов, проверки зарядки всех материалов, полного обзора приложений и цитирований или замкнутого обучения на оборудовании. Нет исчерпывающей проверки колец, многослойных кристаллов, сдвигов фаз RF-каналов, нестационарной гидродинамики, температурного дрейфа зарядов и совместных шумов. Полные RF-бенчмарки с двумя обучаемыми параметрами относятся к паре. Перенос классификации проверен до N=32, движение до N=128, статические минимумы до N=512. Результаты не обосновывают масштабирование SNN и ONN, поэтому задачи ассоциативной памяти, оптимизации, многоклассового распознавания, регрессии и обучаемых временных кодов не заявляются. Невзаимодействующий предел рассмотрен аналитически. Модель не сертифицирует безопасность аппаратуры.
+Read [contribution guidance](CONTRIBUTING.md) and [changes](CHANGELOG.md). Cite the exact revision via [CITATION.cff](CITATION.cff). No license has been selected for code or research materials.
