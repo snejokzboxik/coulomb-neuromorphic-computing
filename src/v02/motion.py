@@ -27,7 +27,7 @@ def initial(n,z,seed=13):
 # Per RF-sized interval: peak, Hz, cap DC, dipoles, phase offset, extra axial field (V/mm)
 def drive(n,A=2300.,f=80.,dc=260.):
     return np.tile(np.array([A,f,dc,0.,0.,0.,0.],float),(n,1))
-@njit(cache=True)
+@njit(cache=True,nogil=True)
 def evolve(G,P,X,S,ref,steps=64,drag=1,flow=0.,coupling=1.,temp=0.,seed=0,phase=0.,samples=1):
     n=len(P);x=X.copy();a=np.zeros((n,3));u=np.zeros(5)
     y=np.zeros((len(S)*samples,n,6));dt=1/(ref*steps)
@@ -81,4 +81,5 @@ def evolve(G,P,X,S,ref,steps=64,drag=1,flow=0.,coupling=1.,temp=0.,seed=0,phase=
         phase+=2*pi*f*dt
     if status:y[(max(0,it-1))//(steps//samples):]=np.nan
     return y,np.array([status,it/steps,lo,peak,radius,bottom,phase])
+
 
