@@ -1,0 +1,10 @@
+{
+  "python": "3.12.10",
+  "versions": {
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "numba": "0.68.1",
+    "scikit-learn": "1.10.0"
+  },
+  "map_sha256": "b1c343fdd45b34dbd1835302af8a0a864fcf32b99ca60fe92c2c3ff0dbe73706"
+}
