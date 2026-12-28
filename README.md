@@ -1,5 +1,7 @@
 # Coulomb neuromorphic computing
 
+**Validation update** — [Numerical audit of 31de602](reports/AUDIT_V02_RU.md). Use the revised tables in data/audit_v02 for the audited comparisons. The tables in data/v02 are historical.
+
 [Russian guide](README_RU.md) · [Roadmap](ROADMAP.md) · [Research tasks](RESEARCH_TASKS.md) · [V0.2 report (RU)](reports/V02_RU.md) · [V0.1 pilot report (RU)](reports/RESULTS_RU.md)
 
 How do dissipation, particle interactions and electrical control shape computation in atmospheric air? We study classical charged microspheres in parametrized, Laplace-compatible fields. The final electrode design awaits experimental review.
