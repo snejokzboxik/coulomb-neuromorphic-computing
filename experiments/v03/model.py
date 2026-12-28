@@ -50,9 +50,9 @@ def command(U,par):
     if m==5:x,y=np.where(first,x,y),np.where(first,y,-x) if U.shape[1]==2 else -y
     return (a+g*x).astype(float),(d+b*y).astype(float)
 
-def stream(n,U,par,i,j,steps=48,wash=0,temp=296.,sigma=.5,variant='',factor=0.,raw=False,drag=1,coupling=1.):
+def stream(n,U,par,i,j,steps=48,wash=0,temp=296.,sigma=.5,variant='',factor=0.,raw=False,drag=1,coupling=1.,device=None):
     a,f,d,g,b,L,m=par
-    rng=np.random.default_rng(1000000+100*i+j)
+    rng=np.random.default_rng(1000000+100*i+j if device is None else device)
     diam=40*np.ones(n)
     ne=80000*np.ones(n)
     if variant=='diam':
