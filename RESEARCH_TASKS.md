@@ -1,5 +1,7 @@
 # Research tasks
 
+[Five-electrode results](reports/THREE_RU.md) · Next checks include matched noninteracting controls, physical reset for training and joint sensitivity to RF bandwidth and particle mismatch.
+
 The issue tracker records status. Each parent closes after its subtasks. WP8 awaits approval. WP2 benchmarks remain provisional.
 
 ## [WP1 · Independently audit the atmospheric pilot](https://github.com/snejokzboxik/coulomb-neuromorphic-computing/issues/1)
