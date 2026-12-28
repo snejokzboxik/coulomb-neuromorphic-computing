@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="513.36pt" height="200.16pt" viewBox="0 0 513.36 200.16" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-28T13:17:42.028187</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 200.16 
+L 513.36 200.16 
+L 513.36 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="text_1">
+    <g id="patch_2">
+     <path d="M 69.731719 34.326 
+L 189.288281 34.326 
+L 189.288281 17.226 
+L 69.731719 17.226 
+z
+" style="fill: #ffffff; stroke: #205689; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="129.51" y="28.113891" transform="rotate(-0 129.51 28.113891)">Два напряжения  xz, yz</text>
+   </g>
+   <g id="text_2">
+    <g id="patch_3">
+     <path d="M 79.307578 83.5524 
+L 179.712422 83.5524 
+L 179.712422 66.4524 
+L 79.307578 66.4524 
+z
+" style="fill: #ffffff; stroke: #205689; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="129.51" y="77.340291" transform="rotate(-0 129.51 77.340291)">Пара частиц  •  a, c</text>
+   </g>
+   <g id="patch_4">
+    <path d="M 129.51 41.708117 
+Q 129.51 50.389473 129.51 57.952794 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 131.31 54.352794 
+L 129.51 57.952794 
+L 127.71 54.352794 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="text_3">
+    <g id="patch_5">
+     <path d="M 63.164531 132.7788 
+L 195.855469 132.7788 
+L 195.855469 115.6788 
+L 63.164531 115.6788 
+z
+" style="fill: #ffffff; stroke: #205689; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="129.51" y="126.566691" transform="rotate(-0 129.51 126.566691)">Среднее Δz за 6 периодов</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 129.51 90.934517 
+Q 129.51 99.615873 129.51 107.179194 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 131.31 103.579194 
+L 129.51 107.179194 
+L 127.71 103.579194 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="text_4">
+    <g id="patch_7">
+     <path d="M 86.705156 182.0052 
+L 172.314844 182.0052 
+L 172.314844 164.9052 
+L 86.705156 164.9052 
+z
+" style="fill: #ffffff; stroke: #205689; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="129.51" y="175.793091" transform="rotate(-0 129.51 175.793091)">Δz &lt; 537,45 мкм</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 129.51 140.160917 
+Q 129.51 148.842273 129.51 156.405594 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 131.31 152.805594 
+L 129.51 156.405594 
+L 127.71 152.805594 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="text_5">
+    <g id="patch_9">
+     <path d="M 325.081406 34.326 
+L 442.618594 34.326 
+L 442.618594 17.226 
+L 325.081406 17.226 
+z
+" style="fill: #ffffff; stroke: #205689; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="383.85" y="28.113891" transform="rotate(-0 383.85 28.113891)">Генератор 180 Гц и DC</text>
+   </g>
+   <g id="text_6">
+    <g id="patch_10">
+     <path d="M 311.468203 83.5524 
+L 456.231797 83.5524 
+L 456.231797 66.4524 
+L 311.468203 66.4524 
+z
+" style="fill: #ffffff; stroke: #205689; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="383.85" y="77.340291" transform="rotate(-0 383.85 77.340291)">4 RF-сектора + DC-сегменты</text>
+   </g>
+   <g id="patch_11">
+    <path d="M 383.85 41.708117 
+Q 383.85 50.389473 383.85 57.952794 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 385.65 54.352794 
+L 383.85 57.952794 
+L 382.05 54.352794 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <g id="patch_12">
+     <path d="M 309.274453 132.7788 
+L 458.425547 132.7788 
+L 458.425547 115.6788 
+L 309.274453 115.6788 
+z
+" style="fill: #ffffff; stroke: #205689; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="383.85" y="126.566691" transform="rotate(-0 383.85 126.566691)">Две камеры и синхронизация</text>
+   </g>
+   <g id="patch_13">
+    <path d="M 383.85 90.934517 
+Q 383.85 99.615873 383.85 107.179194 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 385.65 103.579194 
+L 383.85 107.179194 
+L 382.05 103.579194 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="text_8">
+    <g id="patch_14">
+     <path d="M 323.962734 182.0052 
+L 443.737266 182.0052 
+L 443.737266 164.9052 
+L 323.962734 164.9052 
+z
+" style="fill: #ffffff; stroke: #205689; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="383.85" y="175.793091" transform="rotate(-0 383.85 175.793091)">Пороговый компаратор</text>
+   </g>
+   <g id="patch_15">
+    <path d="M 383.85 140.160917 
+Q 383.85 148.842273 383.85 156.405594 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 385.65 152.805594 
+L 383.85 156.405594 
+L 382.05 152.805594 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+  </g>
+ </g>
+</svg>
