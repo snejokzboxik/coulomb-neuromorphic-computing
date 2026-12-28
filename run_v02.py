@@ -4,11 +4,13 @@ from pathlib import Path
 R=Path(__file__).resolve().parent
 if __name__=='__main__':
     if len(sys.argv)<2 or not re.fullmatch('[a-zA-Z0-9][a-zA-Z0-9_-]*',sys.argv[1]):
-        raise SystemExit('python run_v02.py RUN_ID [field|map|phase|memory|training|scaling|results|all|check]')
+        raise SystemExit('python run_v02.py RUN_ID [field|map|phase|memory|training|scaling|results|all|check|extensions]')
     part=sys.argv[2] if len(sys.argv)>2 else 'all'
     cfg=R/'configs/v02.json'
     spec=json.loads(cfg.read_text())
     stages=spec['stages']
+    if part=='extensions':
+        stages[part]=['pnn_extended','snn_excitable']
     if part not in list(stages)+['all','check']:raise ValueError(part)
     root=R/'runs'/sys.argv[1]
     root.mkdir(parents=True,exist_ok=False)
@@ -20,6 +22,8 @@ if __name__=='__main__':
     shutil.copy2(cfg,root/'config.json')
     if part in ['results','check']:
         shutil.copytree(R/'data/v02',out,dirs_exist_ok=True)
+    elif part=='extensions':
+        shutil.copy2(R/'data/v02/nominal.npz',out/'nominal.npz')
     elif part not in ('all','field'):
         # Resolve dependencies from fresh field solutions.
         stages[part]=stages['field']+stages[part]
