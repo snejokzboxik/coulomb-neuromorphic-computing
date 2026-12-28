@@ -25,3 +25,4 @@ Thumbs.db
 /data/v02/fine.npz
 /data/v02/offset.npz
 /data/v02/shell.npz
+/figures/v02/*.pdf

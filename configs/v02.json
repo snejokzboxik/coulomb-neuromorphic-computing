@@ -1,0 +1,106 @@
+{
+  "version": "0.2",
+  "source": "10.1103/wh14-rd9k",
+  "geometry_mm": {
+    "axis_to_rod": 3.45,
+    "rod_radius": 0.35,
+    "rod_bottom": -3,
+    "rod_length": 16,
+    "cap_radius": 1.4,
+    "cap_bottom": -3,
+    "cap_top": 0
+  },
+  "nominal": {
+    "diameter_um": 40,
+    "density_kg_m3": 2200,
+    "ne": 80000,
+    "eta_Pa_s": 0.0000182,
+    "pressure_atm": 1
+  },
+  "field": {
+    "surface_subdivisions": 12,
+    "spacing_mm": 0.1,
+    "origin_mm": [
+      -2.9,
+      -2.9,
+      0.025
+    ],
+    "max_r_mm": 2.5,
+    "z_mm": [
+      0.4,
+      6.1
+    ]
+  },
+  "reservoir": {
+    "peak_rod_V": 2500,
+    "hz": 80,
+    "cap_V": 260,
+    "steps": 48,
+    "washout": 100,
+    "sizes": [
+      850,
+      320,
+      500
+    ],
+    "seed_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "phase": {
+    "peak_rod_V": 2343.75,
+    "hz": 55,
+    "cap_V": 260,
+    "steps": 128,
+    "N": 8,
+    "slip_cycles": 60
+  },
+  "stages": {
+    "field": [
+      "field",
+      "check_field"
+    ],
+    "map": [
+      "survey",
+      "orbits",
+      "stability",
+      "verify"
+    ],
+    "phase": [
+      "phase",
+      "slip",
+      "disorder",
+      "hydro_band",
+      "retune",
+      "probes"
+    ],
+    "memory": [
+      "memory",
+      "tasks",
+      "control",
+      "waves",
+      "robust",
+      "reload",
+      "transfer",
+      "precision",
+      "joint"
+    ],
+    "training": [
+      "train",
+      "adjoint",
+      "challenge"
+    ],
+    "scaling": [
+      "size",
+      "aperture",
+      "big"
+    ],
+    "results": [
+      "summary",
+      "plots"
+    ]
+  }
+}

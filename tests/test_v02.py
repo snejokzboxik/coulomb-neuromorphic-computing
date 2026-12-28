@@ -1,0 +1,60 @@
+import unittest,sys,json,csv
+from pathlib import Path
+import numpy as np
+ROOT=Path(__file__).resolve().parents[1]
+sys.path[:0]=[str(ROOT/'src/v02'),str(ROOT/'experiments/v02')]
+from responses import field,load,particles,initial,drive,evolve,center,pi
+from memory import predict,targets,aligned
+from summary import read
+
+class VerticalModel(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.g=load()
+    def test_source_geometry_and_units(self):
+        c=json.loads((ROOT/'configs/v02.json').read_text())
+        g=c['geometry_mm']
+        self.assertAlmostEqual(g['axis_to_rod']-g['rod_radius'],3.1)
+        p=particles()[0]
+        self.assertAlmostEqual(p[0]*1e12,73.7227076,places=5)
+        self.assertAlmostEqual(p[1]/p[0]*1e4,1.7386,delta=.002)
+        self.assertAlmostEqual(self.g[2],c['field']['spacing_mm'])
+    def test_field(self):
+        rf=np.array([1.,-1.,1.,-1.,0.])
+        E=lambda x,y:np.array(field(x,y,1.74,rf,self.g))
+        self.assertLess(np.linalg.norm(E(0.,0.)),1e-8)
+        self.assertLess(E(.1,0.)[0],0.)
+        self.assertAlmostEqual(E(.1,0.)[0],-E(0.,.1)[1],places=7)
+        self.assertGreater(field(0.,0.,1.74,np.eye(5)[4],self.g)[2],0)
+    def test_phase_and_guard(self):
+        P=particles(2)
+        x=initial(2,center(self.g,P,260))
+        S=drive(12,2500.)
+        S[:4,1]=100
+        y,s=evolve(self.g,P,x,S,80.,64)
+        self.assertEqual(s[0],0)
+        self.assertAlmostEqual(s[-1],2*pi*13,places=8)
+        self.assertGreater(s[2],.04)
+        x[0]=x[1]
+        self.assertEqual(evolve(self.g,P,x,S,80.,64)[1][0],2)
+        x[0,2]=.01
+        self.assertEqual(evolve(self.g,P,x,S,80.,64)[1][0],1)
+    def test_causal_scoring(self):
+        seq=aligned(1)
+        u=seq[0].copy()
+        u[500:]=0.
+        np.testing.assert_array_equal(targets(u)[:400],targets(seq[0])[:400])
+        Y=[targets(v) for v in seq]
+        X=[v[100:,None] for v in seq]
+        a=predict(X,Y)[0]
+        Y[-1][:]=0
+        np.testing.assert_array_equal(a,predict(X,Y)[0])
+    def test_reference(self):
+        rows=read('slip')
+        self.assertEqual(len(rows),188)
+        for r in rows:
+            self.assertGreater(float(r['projection'])*(-1)**int(r['extra']),.8)
+        self.assertEqual(len(read('regimes')),2001)
+        self.assertEqual(len(read('transfer')),400)
+        self.assertEqual(len(read('big')),15)
+
