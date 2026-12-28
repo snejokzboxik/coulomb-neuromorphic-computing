@@ -70,4 +70,29 @@ class VerticalModel(unittest.TestCase):
         self.assertLess(float(dyn['equilibrium_z0']['rel_diff_pct']),0.2)
         self.assertLess(float(dyn['2T_proj_slip']['fem']),-0.95)
         self.assertGreater(float(dyn['rc_MC10']['fem']),5.0)
+    def test_extensions_fem_pnn_snn(self):
+        er=read('fem_edge_refined')
+        self.assertGreaterEqual(len(er),30)
+        for r in er:
+            if r['case']=='edge_p3_25um_inner030' and r['metric'].startswith('int100_'):
+                self.assertLess(float(r['edge_val_or_mean_pct']),0.75)
+                self.assertLess(float(r['prev_p4_or_max_pct']),0.90)
+        j9=read('pnn_jacobian_9ch')
+        ranks={(int(r['N']),r['channels']):int(r['rank']) for r in j9}
+        self.assertEqual(ranks[(4,'5ch')],5)
+        self.assertEqual(ranks[(4,'9ch')],9)
+        self.assertEqual(ranks[(8,'9ch')],9)
+        pext=read('pnn_extended')
+        self.assertGreater(len(pext),400)
+        snn_th=read('snn_threshold')
+        self.assertTrue(any(int(r['n_flips'])==0 for r in snn_th))
+        self.assertTrue(any(int(r['n_flips'])==1 and abs(float(r['dtheta_deg']))>170 for r in snn_th))
+        snn_ref=read('snn_refractory')
+        by_gap={int(r['gap_cycles']):int(r['n_flips']) for r in snn_ref}
+        self.assertEqual(by_gap[8],0)
+        self.assertEqual(by_gap[12],1)
+        self.assertEqual(by_gap[16],2)
+        snn_rob=read('snn_robust')
+        dop=next(r for r in snn_rob if r['condition']=='dop853_vs_verlet')
+        self.assertEqual(int(dop['supra_fire_ok']),1)
 

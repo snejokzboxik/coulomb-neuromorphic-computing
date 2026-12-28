@@ -3,6 +3,9 @@
 ## Unreleased
 
 - Added independent high-order curved 3D FEM electrostatic validation (`experiments/v02/fem_validate.py`, `experiments/v02/fem_plot.py`, `requirements-fem.txt` pinning `ngsolve==6.2.2608`), four comparison tables (`data/v02/fem_*.csv`), figure `14_fem_validation.{png,svg}` and `test_fem_validation` in `tests/test_v02.py`. Verified `0.25–0.74%` mean interior field agreement vs `bem_fine`, `0.062%` equilibrium `z₀` match, identical 2T phase-slip switching (`-1.000`) and consistent `N = 8` RC capacity (`MC₁₀ = 5.64` vs `5.79`, `IPC₂ = 3.26` vs `3.25`).
+- Added sharp-edge locally refined 3D curved FEM (`experiments/v02/fem_edge_refine.py`, `25–35 µm` cap rim, `45–55 µm` rod rims, `300 µm` inner zone, `data/v02/fem_edge_refined.csv`): converged to 5 digits (`Ez(0.4) = 0.46796–0.46800`, max interior diff vs `bem_fine` `0.55–0.81%`).
+- Added 9-electrode extended Trainable PNN (`experiments/v02/pnn_extended.py`, `data/v02/pnn_jacobian_9ch.csv`, `pnn_extended.csv`, `figures/v02/15_pnn_extended.{png,svg}`): Hessian control rank rises `5 → 9`, locked-gain `field_only` beats `gain_only` on `moons` (`0.009` vs `0.032`) and `regression` (`0.443` vs `0.477`) at `σ = 0`, and `tuned` beats `gain_only` across `0–2 µm` camera noise.
+- Added excitable self-resetting SNN neuron (`experiments/v02/snn_excitable.py`, `data/v02/snn_*.csv`, `figures/v02/16_snn_excitable.{png,svg}`): pinned planar `60 µm` SiO₂ pair exhibits quantized `180°` flip (`I_th = 208.6 V`, `25 ms` pulse, autonomous `C_yy → 0` self-reset, `150–200 ms` refractory period, inhibitory cancellation, DOP853 match `3.89 × 10⁻³`, `20/20` quiet & firing at `296 K` and `1%` dispersion).
 
 ## [v0.2-numerical-study](https://github.com/snejokzboxik/coulomb-neuromorphic-computing/tree/v0.2-numerical-study)
 
