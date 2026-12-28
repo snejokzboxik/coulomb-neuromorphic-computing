@@ -95,4 +95,54 @@ class VerticalModel(unittest.TestCase):
         snn_rob=read('snn_robust')
         dop=next(r for r in snn_rob if r['condition']=='dop853_vs_verlet')
         self.assertEqual(int(dop['supra_fire_ok']),1)
+    def test_massive_sweeps_onn_snn_pnn(self):
+        atlas=read('onn_2t_atlas')
+        self.assertGreaterEqual(len(atlas),700)
+        self.assertTrue(any(r['regime']=='2T' for r in atlas))
+        self.assertTrue(any(r['regime']=='4T' for r in atlas))
+        self.assertGreaterEqual(sum(1 for r in atlas if r['rms_T_mm']!='nan' and float(r['rms_T_mm'])>0.005),10)
+        ret=read('onn_2t_retune_disorder')
+        q1=[r for r in ret if r['variable']=='q' and float(r['sigma'])==0.01]
+        self.assertEqual(len(q1),24)
+        self.assertGreaterEqual(sum(int(r['retuned_pass']) for r in q1),15)
+        coupled=read('onn_coupled_ising')
+        locks=[r for r in coupled if r['mode']=='M2_electrical_lock' and float(r['J_or_param'])!=0.0]
+        self.assertGreaterEqual(len(locks),6)
+        for r in locks:
+            self.assertGreaterEqual(int(r['valid_n']),10)
+            self.assertEqual(int(float(r['val2'])),int(r['valid_n']))
+            self.assertAlmostEqual(float(r['success_frac']),1.0)
+        bm={r['task']:r for r in read('onn_benchmarks')}
+        self.assertAlmostEqual(float(bm['M4_maxcut_ring4']['success_frac']),1.0)
+        self.assertGreaterEqual(float(bm['M4_maxcut_weighted4']['success_frac']),0.9)
+        self.assertGreater(float(bm['M4_hopfield_recall']['success_frac']),0.5)
+        sa=read('snn_param_atlas')
+        self.assertGreaterEqual(len(sa),300)
+        self.assertGreaterEqual(sum(1 for r in sa if float(r['d_um'])==40.0 and r['I_th_V']!='nan'),50)
+        p6=sum(1 for r in sa if r['one_sub_quiet']=='1' and r['int_short_fires']=='1' and r['int_long_quiet']=='1' and r['ref_2flips_ok']=='1')
+        self.assertGreaterEqual(p6,80)
+        sv2=read('snn_v2_criteria')
+        integ={int(r['param']):r for r in sv2 if r['test']=='integration'}
+        self.assertEqual(int(integ[0]['n_flips']),1)
+        self.assertEqual(int(integ[1]['n_flips']),0)
+        by_test={r['test']:r for r in sv2 if r['test']!='integration'}
+        self.assertEqual(int(by_test['dop_local_sub']['n_flips']),0)
+        self.assertEqual(int(by_test['dop_oseen_sub']['n_flips']),0)
+        self.assertEqual(int(by_test['dop_local_sup']['n_flips']),1)
+        self.assertGreater(abs(float(by_test['dop_local_sup']['dtheta_deg'])),170.0)
+        self.assertEqual(int(by_test['dop_oseen_sup']['n_flips']),1)
+        self.assertGreater(abs(float(by_test['dop_oseen_sup']['dtheta_deg'])),170.0)
+        casc=read('snn_cascade')
+        self.assertGreaterEqual(len(casc),20)
+        for r in casc:
+            self.assertLess(abs(float(r['N2_coulomb_kick_deg'])),1.0)
+        po=read('pnn_deep_opt')
+        self.assertGreaterEqual(len(po),200)
+        pp=read('pnn_deep_paired')
+        for t in ('moons','spirals','sectors','regression'):
+            row=next(r for r in pp if r['task']==t and float(r['noise_um'])==0.5 and r['model']=='tuned')
+            self.assertLess(float(row['ci_high']),0.0)
+        tr1={r['model']:float(r['model_mean']) for r in pp if r['task']=='transfer_reg_d1pct'}
+        self.assertLess(tr1['tuned'],tr1['gain_only'])
+        self.assertLess(tr1['tuned'],tr1['fixed'])
 
