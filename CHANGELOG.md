@@ -1,9 +1,14 @@
 # Change log
 
-## Unreleased
+## [v0.2-numerical-study](https://github.com/snejokzboxik/coulomb-neuromorphic-computing/tree/v0.2-numerical-study)
 
-- Separated archived pilot evidence from executable experiments. Added bilingual guides, test automation, project milestones and the WP1–WP8 research register.
-- Added a clean-run comparison and a provisional temporal reservoir example. Experimental design and benchmark selection remain open.
+- Replaced the ideal sector approximation with a five-electrode boundary-collocation electrostatic solver for the vertical four-rod quadrupole geometry and SiO₂ atmospheric-air scale from Rybin et al., Phys. Rev. A 112, 033501 (2025), preserving all v0.1 pilot data unchanged.
+- Added full-RF dynamic surveys, boundary/grid convergence checks, DOP853 cross-checks, Floquet spectra, long-window conditional stability scans and Oseen hydrodynamic sensitivity tests.
+- Benchmarked causal reservoir computing (MC₁₀, IPC₂, XOR, parity, NARMA2/5/10, channel equalization, wave classification, Mackey–Glass, Lorenz, Rössler, anomaly detection) against digital and physical controls, plus an independent reload-transfer study showing permutation-invariant shape features recover memory lost by tracked labels after reloading.
+- Added trainable PNN ablations and discrete adjoint checks (finding input-gain tuning outperforms joint tuning on held-out nonlinear regression), 2T phase-slip switching tests with disorder and optical-detector sweeps, SNN pulse controls (negative result), scaling up to N = 512 and 1–20% robustness sweeps.
+- Fixed pipeline stage ordering (`sensitivity.csv` in `survey.py`, `paired.csv` in `transfer.py`, `detector` in `configs/v02.json` and `stability` dependency for `phase` in `run_v02.py`).
+- Published 13 multi-panel figures (`figures/v02/`), `docs/V02_FIELD.md`, `docs/V02_PROTOCOL.md`, `literature/V02_REVIEW_RU.md`, `literature/v02.bib`, `reports/V02_RU.md`, updated bilingual READMEs, roadmap, task register (`#28–#32`), V0.2 unit tests (`tests/test_v02.py`) and CI compilation coverage for `run_v02.py`.
+- No experimental validation or license assignment.
 
 ## [v0.1-pilot-study](https://github.com/snejokzboxik/coulomb-neuromorphic-computing/tree/v0.1-pilot-study)
 
