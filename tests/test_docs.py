@@ -39,6 +39,10 @@ class Documentation(unittest.TestCase):
             if name.startswith('reports/') and name != 'reports/README.md':
                 self.assertGreater(images, 0, name)
                 self.assertTrue(any(k.startswith('data/') for k in links[name]), name)
+        archived = {k for k in files if k.startswith('figures/') and
+                    (k.endswith('.png') or (k.endswith('.svg') and k[:-4]+'.png' not in files))}
+        embedded = set().union(*(v for k,v in links.items() if k.startswith('reports/')))
+        self.assertFalse(archived - embedded, archived - embedded)
         for name in ['README.md','README_RU.md','reports/README.md']:
             missing = {k for k in links if k.startswith('reports/') and k!=name} - links[name]
             self.assertFalse(missing, (name, missing))

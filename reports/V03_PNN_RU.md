@@ -145,3 +145,5 @@
 ## Связь с общей проверкой V0.3
 
 [Модель и гипотеза](PNN.md) · [Параметры](../configs/v03/pnn.json) · [Проверки](V03_AUDIT_RU.md) · [Методика обучения](V03_PNN_RU.md) · [Данные](../data/v03) · [Код](../experiments/v03) · [Графики](../experiments/v03/figures.py) · [Выводы](V03_FINAL_RU.md)
+
+Для парного сравнения $\Delta L=L_{\mathrm{gain}}-L_{\mathrm{joint}}$. Положительное значение соответствует меньшей ошибке совместной настройки. В регрессии $L=\mathrm{RMSE}/\sigma(y_{\mathrm{test}})$.

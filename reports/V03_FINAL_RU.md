@@ -87,3 +87,5 @@ python run_pnn03.py short audit map screen search replicate mechanics
 [Ограничения регистрации](../data/v03/observe.csv)
 
 ![Ограничения регистрации](../figures/v03/limits.png)
+
+Для классификации потеря $L=n^{-1}\sum_{i=1}^n\mathbf{1}[\hat y_i\ne y_i]$. Единица статистического сравнения — отдельный набор, а не один из $n$ тестовых объектов.
