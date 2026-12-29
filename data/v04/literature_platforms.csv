@@ -1,0 +1,12 @@
+platform,ref,doi,domain,media,timescale_s,nodes_eff,typical_task,year
+Photonic delay,"Appeltant et al., Nat. Commun. 2011",10.1038/ncomms1476,Optoelectronic,Hardware,1e-06,400,Spoken digits / Santa Fe,2011
+MEMS oscillator,"Coulombe et al., PLOS ONE 2017",10.1371/journal.pone.0178663,Mechanical,Simulation,0.001,100,Parity / spoken digits,2017
+MEMS delay-coupled,"Dion et al., J. Appl. Phys. 2018",10.1063/1.5038038,Mechanical,Experiment,0.001,400,Parity / NARMA / spoken digits,2018
+Soft compliant body,"Hauser et al., Biol. Cybern. 2012",10.1007/s00422-012-0516-4,Mechanical,Simulation,0.1,40,NARMA / Volterra,2012
+Duffing oscillator array,"Jensen et al., JCND 2021",10.1115/1.4051088,Nonlinear osc.,Simulation,0.01,30,IPC / memory-nonlinearity,2021
+Active matter swarms,"Lymburn et al., Chaos 2021",10.1063/5.0039745,Active matter,Simulation,0.1,100,MC / forecasting,2021
+Colloidal oscillators,"Heuthe et al., Commun. AI 2026",10.1038/s44488-026-00001-3,Colloidal,Experiment,1.0,30,Mackey-Glass / anomaly,2026
+Trapped-ion quantum RC,"Angelatos et al., PRX 2021",10.1103/PhysRevX.11.041062,Quantum trap,Simulation,1e-05,20,Quantum state readout,2021
+Image-driven 1-sphere RF,"Romanova et al., RAMT 2026",10.17586/2687-0568-2026-8-3-151-158,RF trap (air),Simulation,0.0125,64,m/Q estimation,2026
+Hybrid RF+optical Ising,"Soboleva et al., IEEE Magn. Lett. 2026",10.1109/LMAG.2026.3706952,Hybrid trap,Simulation,0.01,16,Ising / spatial bifurcation,2026
+RF Coulomb crystal PRC (this),V0.4 study (2026),local,RF trap (air),Simulation,0.0125,24,MC / IPC / NARMA / MG,2026
