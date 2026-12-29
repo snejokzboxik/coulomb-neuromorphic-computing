@@ -1,5 +1,13 @@
 # Change log
 
+## V0.4 — Comprehensive Physical Reservoir Computing study (`v04-reservoir-computing`)
+
+- Added isolated, reproducible PRC pipeline (`configs/v04/prc.json`, `run_prc04.py`, `experiments/v04/*.py`) reusing `src/v02/motion.py` without modifying historical archives.
+- Verified `25/25` physics, bitwise causality (all 6 encodings with and without causal 1st-order LPF), leak-free Ridge/PCA, and surrogate-thresholded IPC checks; confirmed `O(h^-2)` convergence and `DOP853` agreement (`max <= 0.66 µm`, `corr >= 0.99999996` up to `N = 8`).
+- Published 18 CSV tables and `environment.json` in `data/v04/`, 8 Physical Review–style multi-panel figures in `figures/v04/`, 28 verified primary BibTeX entries in `literature/v04.bib`, and 8 Russian scientific reports (`reports/V04_*_RU.md`).
+- Key findings: Coulomb coupling is causally required (`uncoupled_free` collapses, `uncoupled_pinned` loses memory & nonlinearity); exact tangent linearization separates memory–nonlinearity (`IPC_nl: 0.206 vs 0.018` at `D = 6`, Holm `p = 0.0112`); peak capacity at `55 Hz` occurs in the damped regular regime (`λ_cond = -0.0105/cyc`); polydispersity (up to 10%) and Oseen coupling destroy frozen weights yet improve recalibrated capacity (`MC = 4.33` and `3.89`); gentle driver LPF (`0.5–5 ms`) preserves performance.
+- Added `tests/test_prc04.py`, updated `tests/smoke.py` and `.github/workflows/checks.yml`.
+
 ## Post-V0.3 consolidation
 
 - Merged audited dynamics and five-electrode studies with historical main extensions. Kept versioned data and tags. Earlier change entries record contemporary claims. Consult the [audit](reports/AUDIT_V02_RU.md) before using old metrics.
