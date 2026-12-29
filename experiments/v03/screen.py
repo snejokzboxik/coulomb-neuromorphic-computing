@@ -1,4 +1,4 @@
-from model import *
+from pnn03_core import *
 def pilot(job):
     n,task,i=job
     cache={}
@@ -23,4 +23,3 @@ if __name__=='__main__':
                 assert np.isfinite(value(k))
                 best.append(dict(N=n,task=task,family=family,k=k,val=value(k),**dict(zip('A f dc ga gd L mask'.split(),pars[k]))))
     csvout('selected',best)
-

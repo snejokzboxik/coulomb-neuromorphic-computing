@@ -45,4 +45,3 @@ def jobs(name,jobs,fn):
         rows=[r for batch in pool.map(one,enumerate(jobs)) for r in batch]
     csvout(name,rows)
     return rows
-

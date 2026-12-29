@@ -53,4 +53,3 @@ def check(i):
     return r
 if __name__=='__main__':
     jobs('adjoint',list(range(1100,1108)),check)
-

@@ -23,4 +23,3 @@ if __name__=='__main__':
     choices.update(xor=chosen('xor','random'),rings=chosen('rings','de'))
     jobs('replicate',[(t,i) for i in range(800,830) for t in choices],run)
     jobs('stress_opt',[(t,i) for i in range(800,820) for t in choices],stress)
-

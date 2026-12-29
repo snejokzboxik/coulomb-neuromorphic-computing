@@ -1,4 +1,4 @@
-from model import *
+from pnn03_core import *
 # Two pilot-derived hypotheses, fixed before analysis of confirmation.
 choices={'xor':banks()['joint'][4],'rings':banks()['joint'][1]}
 def record(task,i,par,A,change,level,**kw):
@@ -75,4 +75,3 @@ def protocols(job):
 if __name__=='__main__':
     work=[(t,i) for i in range(300,320) for t in choices]
     for key in sys.argv[1:]:jobs('tests' if key=='protocols' else key,work,globals()[key])
-

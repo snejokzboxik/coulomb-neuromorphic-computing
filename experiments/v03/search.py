@@ -83,4 +83,3 @@ if __name__=='__main__':
             row=min((x for x in winners if x['task']==t and x['method']==m),key=lambda x:x['holdout'])
             selected[t,m]=tuple(row[a] for a in 'A f dc ga gd L mask'.split())
     jobs('opt_test',[(t,i) for t in choices for i in range(520,550)],confirm_opt)
-

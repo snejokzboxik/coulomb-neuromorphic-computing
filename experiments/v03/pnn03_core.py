@@ -130,4 +130,3 @@ def trial(n,task,i,par,final=False,**kw):
     v,model=fit(task,X,Y)
     return dict(status=0,split=-1,val=v,test=loss(task,predict(model,X[-1]),Y[-1]) if final else -1.,
                 sep=minsep if n>1 else -1.,radius=radius)
-

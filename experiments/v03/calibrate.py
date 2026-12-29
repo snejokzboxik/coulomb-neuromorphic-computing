@@ -60,4 +60,3 @@ def multi(job):
 if __name__=='__main__':
     jobs('calibrate',[(t,i) for t in choices for i in range(600,620)],run)
     jobs('multi',[(t,i) for t in [*choices,'regression','spirals'] for i in range(600,630)],multi)
-

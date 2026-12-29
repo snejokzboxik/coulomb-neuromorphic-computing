@@ -61,4 +61,3 @@ def generalize(i):
 if __name__=='__main__':
     jobs('observe',[(i,t) for i in range(1000,1030) for t in ('xor','rings')],study)
     jobs('generalize',list(range(1000,1030)),generalize)
-

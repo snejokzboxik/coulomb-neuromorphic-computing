@@ -95,4 +95,3 @@ if __name__=='__main__':
     jobs('dop',list(choices),experiment)
     jobs('reset',[(t,i) for t in choices for i in range(930,960)],reset)
     jobs('lyap',[(t,i,k) for t in choices for i in range(930,950) for k in [0,1]],lyap)
-

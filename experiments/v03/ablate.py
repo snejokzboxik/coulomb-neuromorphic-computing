@@ -52,4 +52,3 @@ if __name__=='__main__':
         k=min(range(24),key=lambda k:np.mean([x['val'] for x in r if x['task']==t and x['k']==k]))
         best[t]=pool_for(t)[k]
     jobs('ablate',[(t,i) for t in choices for i in range(1220,1250)],test)
-

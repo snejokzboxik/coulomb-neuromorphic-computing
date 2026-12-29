@@ -1,4 +1,4 @@
-from model import *
+from pnn03_core import *
 from sklearn.preprocessing import PolynomialFeatures
 def selections():
     with (OUT/'selected.csv').open() as f:
@@ -77,4 +77,3 @@ if __name__=='__main__':
     SEL=selections()
     jobs('confirm',[(n,t,i) for i in range(CFG['confirm_start'],CFG['confirm_start']+CFG['confirm_count'])
                     for t in CFG['tasks'] for n in CFG['counts']],run)
-

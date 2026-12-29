@@ -29,4 +29,3 @@ if __name__=='__main__':
         if x['ne']==y['ne']==80000 and x['N']==y['N'] and x['A']==y['A'] and x['mode']!=y['mode']:
             extra.extend((x['N'],40,80000,x['A'],x['f']+df,260.,13) for df in (2.5,5,7.5))
     jobs('edges',extra,run)
-

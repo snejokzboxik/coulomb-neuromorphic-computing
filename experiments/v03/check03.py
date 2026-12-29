@@ -27,7 +27,8 @@ def checks():
     np.testing.assert_allclose(acc[:,0],np.array([-1,1])*1e9*K*p[0,1]**2/p[0,0]/.2**2,rtol=1e-7)
     z[1,0]=-.07
     assert evolve(G,p,z,S,80.)[1][0]==2
-    r=list(csv.DictReader((ROOT/'data/three/pnn.csv').open()))
+    with (ROOT/'data/three/pnn.csv').open() as fp:
+        r=list(csv.DictReader(fp))
     assert len(r)==190 and not any(int(x['failed']) for x in r)
     for n,task,ref in [(2,'moons',.1319),(4,'moons',.1269),(2,'regression',.8162),(4,'regression',.8278)]:
         v=[float(x['test']) for x in r if int(x['N'])==n and x['task']==task and x['steps']=='64' and x['method']=='joint']
@@ -38,4 +39,3 @@ if __name__=='__main__':
     info=dict(python=platform.python_version(),versions={k:version(k) for k in ('numpy','scipy','scikit-learn','numba','matplotlib')},
               field=hashlib.sha256((ROOT/'data/v02/nominal.npz').read_bytes()).hexdigest())
     (OUT/'environment.json').write_text(json.dumps(info,indent=2))
-
