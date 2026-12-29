@@ -1,0 +1,10 @@
+test,param,status,peak,fired,note
+inhibitory_cancel,0.0,0,0.42556656343171123,1,dth=-180.0deg
+inhibitory_cancel,-0.25,0,0.3349186643628324,0,dth=-0.0deg
+inhibitory_cancel,-0.5,0,0.23123112625456216,0,dth=-0.0deg
+inhibitory_cancel,-0.75,0,0.0931964900533643,0,dth=-0.0deg
+inhibitory_cancel,-1.0,0,0.01576506790356242,0,dth=-0.0deg
+N4_coupled_global,0.5,0,0.051664765319540444,0,dth01=-8.7deg
+N4_coupled_global,1.0,0,0.12154692641130843,1,dth01=-179.9deg
+N4_coupled_global,1.3,0,0.18556550762071367,1,dth01=-179.9deg
+N4_coupled_global,1.6,0,0.2698783634396209,1,dth01=-179.9deg

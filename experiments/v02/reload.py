@@ -7,7 +7,7 @@ def job(par):
     D=[];natural=[];registered=[];invariant=[];com=[];tensor=[];spectral=[];previous=None
     for j,u in enumerate(seq):
         ic=100*seed+(j if reset=='new' else 0)
-        y,s=response(G,particles(n),np.r_[np.zeros(100),u],steps=64,mode=mode,A=float(A),noise=temp,seed=ic,start=previous if reset=='stream' else None)
+        y,s=response(G,particles(n),np.r_[np.zeros(100),u],steps=64,mode=mode,A=float(A),noise=temp,seed=ic,thermal_seed=400000+100*seed+j,start=previous if reset=='stream' else None)
         if s[0]:return [par+['reject',s[0]]+[np.nan]*7]
         previous=y[-1]
         pos=y[80:100,:,:3].mean(0)

@@ -1,5 +1,7 @@
 # Research roadmap
 
+[Current study](reports/THREE_RU.md) · Use the original five electrodes. Prioritize reservoir readout, field training and reproducible paired-pulse response. Keep large-N extrapolation and Ising networks outside this study.
+
 The question is how dissipation, electrostatic control and many-body dynamics determine which functions a charged particle ensemble can implement in air. Physical reservoir computing and trainable physical neural networks have equal standing. Spiking and oscillatory networks remain exploratory.
 
 |Milestone|Scope|Status / decision gate|

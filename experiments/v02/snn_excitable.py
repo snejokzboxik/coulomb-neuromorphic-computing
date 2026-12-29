@@ -59,6 +59,7 @@ def evolve_snn(G, P, X, A, f, dc, qdc, sk_bias, pulse_seq, steps, temp=0.0, seed
     x = X.copy()
     a = np.zeros((n, 3))
     u = np.zeros(9)
+    unit = np.array([1.,-1.,1.,-1.,0.,0.,0.,0.,0.])
     dt = 1.0 / (f * steps)
     phase = 0.0
     status = 0
@@ -66,7 +67,7 @@ def evolve_snn(G, P, X, A, f, dc, qdc, sk_bias, pulse_seq, steps, temp=0.0, seed
     if temp > 0:
         np.random.seed(seed)
     for it in range(ncyc * steps + 1):
-        idx = min(it // steps, ncyc - 1)
+        idx = max(0, (it - 1) // steps)
         rf = A * cos(phase)
         qp = qdc + pulse_seq[idx]
         u[0] = rf + qp
@@ -108,6 +109,14 @@ def evolve_snn(G, P, X, A, f, dc, qdc, sk_bias, pulse_seq, steps, temp=0.0, seed
         if status:
             break
         for i in range(n):
+            jump = 0.0
+            if 0 < it < ncyc * steps and it % steps == 0:
+                jump = pulse_seq[idx+1] - pulse_seq[idx]
+            corr = np.zeros(3)
+            if jump != 0.0:
+                ef = field9(x[i,0], x[i,1], x[i,2], unit, G)
+                for b in range(3):
+                    corr[b] = jump * ef[b] * 1e6 * P[i,1] / P[i,0]
             r2v = x[i, 3] ** 2 + x[i, 4] ** 2 + x[i, 5] ** 2
             speed = sqrt(r2v) * 0.001
             Re = 1.2 * speed * P[i, 2] / 1.82e-5
@@ -120,7 +129,10 @@ def evolve_snn(G, P, X, A, f, dc, qdc, sk_bias, pulse_seq, steps, temp=0.0, seed
                     v += sqrt(2.0 * P[i, 3] * 1.380649e-23 * temp * dt / P[i, 0]) * 1e3 * np.random.randn()
                 if it > 0 and it % steps == 0:
                     trace[it // steps - 1, i, b] = x[i, b]
-                v += dt * 0.5 * (a[i, b] - gamma * v)
+                if it == ncyc * steps:
+                    x[i, b + 3] = v
+                    continue
+                v += dt * 0.5 * (a[i, b] + corr[b] - gamma * v)
                 x[i, b] += dt * v
                 x[i, b + 3] = v
         if it < ncyc * steps:
@@ -245,7 +257,7 @@ def main():
         else:
             lo_a = mid
     I_th = hi_a
-    print(f"[SNN] Exact threshold I_th = {I_th:.2f} V (pw = {pw} RF cycles = {1000*pw/f:.1f} ms)", flush=True)
+    print(f"[SNN] Numerical threshold I_th = {I_th:.2f} V (pw = {pw} RF cycles = {1000*pw/f:.1f} ms)", flush=True)
 
     th_rows = []
     for mult in np.linspace(0.2, 2.0, 37):

@@ -218,6 +218,9 @@ def evolve9(G, P, X, A, f, dc, qdc, dx, dy, aux4, ncyc, steps):
                 v = x[i, 3 + b]
                 if it > 0:
                     v = (v + dt * a[i, b] * 0.5) / (1.0 + dt * gamma * 0.5)
+                if it == ncyc * steps:
+                    x[i, b + 3] = v
+                    continue
                 v += dt * 0.5 * (a[i, b] - gamma * v)
                 x[i, b] += dt * v
                 x[i, b + 3] = v
@@ -247,11 +250,12 @@ def eval_batch9(G, P, x0, A, f, dc, qdc, bx, by, aux_skew, aux_dip, aux_oct, gx,
         aux4[3] = -aux_skew - aux_dip - aux_oct - 0.5 * gy * vv
         xf, st = evolve9(G, P, x0, A, f, dcu, qdc, dx, dy, aux4, ncyc, steps)
         if st != 0:
-            return out_arr, False
+            out_arr[m, :] = np.nan
+            continue
         for i in range(n):
             for b in range(3):
                 out_arr[m, 3 * i + b] = xf[i, b]
-    return out_arr, True
+    return out_arr, np.isfinite(out_arr).all()
 
 
 def shape_features(X: np.ndarray, n: int) -> np.ndarray:
@@ -306,6 +310,12 @@ def compute_jacobian_9ch(G):
         w.writerows(rows)
 
 
+def camera_features(coords, n, readout, noise_um, seed):
+    """Add localization noise in mm before calculating covariance in mm^2."""
+    measured = coords + np.random.default_rng(seed).normal(size=coords.shape) * (noise_um * 1e-3)
+    return shape_features(measured, n) if readout == "shape9" else measured
+
+
 def run_ablation(G, n: int = 4, budget: int = 45):
     tasks = ["moons", "spirals", "sectors", "regression"]
     # Parameter vector: [A, f, dc, qdc, bx, by, aux_skew, aux_dip, aux_oct, gx, gy]
@@ -328,27 +338,25 @@ def run_ablation(G, n: int = 4, budget: int = 45):
         if st != 0:
             return None
         X, ok = eval_batch9(G, P, x0, A, f, dc, qdc, bx, by, ask, adip, aoct, gx, gy, inputs, 6, 48)
-        return X if ok else None
+        return X  # Failures are local to each example.
 
-    def score_readout(X, labels, sel, reg, noise_um, seed):
-        if X is None or not np.isfinite(X).all():
+    def score_readout(X, labels, sel, reg, noise_um, seed, final=False):
+        stop = 700 if final else 400
+        if X is None or not np.isfinite(X[sel][:stop]).all():
             return np.inf, np.inf
-        rng = np.random.default_rng(seed)
-        Xn = X[sel] + rng.normal(size=X[sel].shape) * (noise_um * 1e-3)
-        y = labels
-        Y = y[:, None] if reg else np.eye(int(y.max()) + 1)[y.astype(int)]
+        Xn = camera_features(X[sel][:stop], n, readout, noise_um, seed)
+        y = labels[:stop]
+        Y = y[:, None] if reg else np.eye(int(y[:250].max()) + 1)[y.astype(int)]
 
         def split(h):
             return [h[:250], h[250:400], h[400:]]
 
         pred, val, _ = predict(split(Xn), split(Y))
-        if reg:
-            va = float(np.sqrt(np.mean((val[:, 0] - y[250:400]) ** 2)) / y[250:400].std())
-            te = float(np.sqrt(np.mean((pred[:, 0] - y[400:]) ** 2)) / y[400:].std())
-        else:
-            va = float(1.0 - (val.argmax(1) == y[250:400]).mean())
-            te = float(1.0 - (pred.argmax(1) == y[400:]).mean())
-        return va, te
+        def loss(z, target):
+            if reg:
+                return float(np.sqrt(np.mean((z[:, 0] - target) ** 2)) / target.std())
+            return float(1.0 - (z.argmax(1) == target).mean())
+        return loss(val, y[250:400]), loss(pred, y[400:]) if final else np.nan
 
     rows = []
     for seed in range(5):
@@ -379,29 +387,25 @@ def run_ablation(G, n: int = 4, budget: int = 45):
             reg = t == "regression"
             for readout in ("shape9", "coords"):
                 for noise_um in (0.0, 0.5, 1.0, 2.0):
-                    def feat(X):
-                        if X is None:
-                            return None
-                        return shape_features(X, n) if readout == "shape9" else X
-
-                    # Fixed baseline
-                    X_fix = feat(cache_states["gain_only"][0])
-                    va_f, te_f = score_readout(X_fix, y, sel, reg, noise_um, 7000 + seed)
+                    X_fix = cache_states["gain_only"][0]
+                    va_f, te_f = score_readout(X_fix, y, sel, reg, noise_um, 7000 + seed, True)
                     rows.append([n, t, seed, readout, noise_um, "fixed", 0, va_f, te_f])
 
                     # Matched-budget modes (select strictly on validation!)
                     for mode in ("gain_only", "field_only", "tuned"):
                         best_va, best_te, best_idx = np.inf, np.inf, -1
                         for idx, Xraw in enumerate(cache_states[mode]):
-                            va, te = score_readout(feat(Xraw), y, sel, reg, noise_um, 7000 + seed)
+                            va, te = score_readout(Xraw, y, sel, reg, noise_um, 7000 + seed)
                             if va < best_va:
                                 best_va, best_te, best_idx = va, te, idx
+                        if best_idx >= 0:
+                            _, best_te = score_readout(cache_states[mode][best_idx], y, sel, reg, noise_um, 7000 + seed, True)
                         rows.append([n, t, seed, readout, noise_um, mode, best_idx, best_va, best_te])
 
             # Digital baselines (once per task/seed)
             poly = np.c_[xx, xx ** 2, xx.prod(1), np.ones(len(xx))]
             for bname, bz in (("digital_linear", xx), ("digital_poly", poly)):
-                Y = y[:, None] if reg else np.eye(int(y.max()) + 1)[y.astype(int)]
+                Y = y[:, None] if reg else np.eye(int(y[:250].max()) + 1)[y.astype(int)]
                 pred, val, _ = predict([bz[:250], bz[250:400], bz[400:]], [Y[:250], Y[250:400], Y[400:]])
                 if reg:
                     te = float(np.sqrt(np.mean((pred[:, 0] - y[400:]) ** 2)) / y[400:].std())

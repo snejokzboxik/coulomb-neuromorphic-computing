@@ -7,7 +7,7 @@ def run(par):
     F=[];saves=[]
     for j,u in enumerate(seq):
         ic=seed*100+(j if init=='new' else 0)
-        y,s=response(G,particles(n),np.r_[np.zeros(200),u],mode='both',steps=64,noise=thermal,seed=ic)
+        y,s=response(G,particles(n),np.r_[np.zeros(200),u],mode='both',steps=64,noise=thermal,seed=ic,thermal_seed=300000+100*seed+j)
         if s[0]:return [par+['reject',s[0]]+[np.nan]*7]
         q=y[:,:,:3]+np.random.default_rng(15000+100*seed+j).normal(size=y[:,:,:3].shape)*noise*.001
         ref=q[160:200].mean(0)
