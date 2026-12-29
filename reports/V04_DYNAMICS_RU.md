@@ -1,5 +1,7 @@
 # V0.4 — Физические параметры, нелинейная динамика и проверка границы хаоса
 
+> **Первоначальная серия PR #34.** Числа до коррекции сохранены для истории. Для выводов о прогнозе, нелинейности, масках и динамических режимах используйте [независимую проверку](INDEPENDENT_AUDIT_RU.md), [пересчёт](BENCHMARK_AUDIT_RU.md) и [новые рисунки](FIGURES_REDESIGN_RU.md).
+
 Исследованы 2D-карта $(A, f)$ (288 запусков), 7 одномерных сканов (355 запусков), 6 способов ввода (144 запуска) и 90 точек расчёта показателей Ляпунова (свободного $\lambda_{\mathrm{unforced}}$ и условного $\lambda_{\mathrm{cond}}$ при общем входе), бифуркаций и спектров. Исходные таблицы: [param_map_Af.csv](../data/v04/param_map_Af.csv), [param_1d_sweeps.csv](../data/v04/param_1d_sweeps.csv), [param_encodings.csv](../data/v04/param_encodings.csv), [dynamics_lyapunov.csv](../data/v04/dynamics_lyapunov.csv), [dynamics_bifurcation.csv](../data/v04/dynamics_bifurcation.csv), [dynamics_spectra.csv](../data/v04/dynamics_spectra.csv).
 
 ![Карта (A, f), роль диссипации, способы кодирования и компромисс память-нелинейность по усилению](../figures/v04/05_parameter_maps.png)

@@ -167,4 +167,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    if (Path(__file__).resolve().parents[2] / "run_prc04.py").exists():
+        raise SystemExit("Use run_prc04.py with a new run ID to protect the archive.")
     main()

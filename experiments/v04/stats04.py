@@ -86,9 +86,9 @@ def main() -> None:
 
     # 2. Causal role of Coulomb interaction (controls_matched, D=6, N=8)
     for idx, (ref_m, task) in enumerate([
-        ("linearized_eq", "MC_lin_corr"),
-        ("linearized_eq", "IPC_nl_corr"),
-        ("linearized_eq", "narma10"),
+        ("local_input_fd", "MC_lin_corr"),
+        ("local_input_fd", "IPC_nl_corr"),
+        ("local_input_fd", "narma10"),
         ("uncoupled_free", "IPC_nl_corr"),
         ("uncoupled_pinned", "IPC_nl_corr"),
         ("esn_0.85", "MC_lin_corr"),
@@ -100,8 +100,8 @@ def main() -> None:
         b = {int(r["seed"]): float(r["value"]) for r in ctrl if r["model"] == ref_m and r["dim_group"] == "D=6" and int(r["N_ref"]) == n_ref_b and r["task"] == task}
         add_pair(f"N8_coulomb_lin_vs_{ref_m}_{task}", "controls_D6", a, b, 20 + idx)
 
-    # Full-coords N=8 Coulomb vs linearized_eq and uncoupled_free
-    for idx, (ref_m, task) in enumerate([("linearized_eq", "IPC_nl_corr"), ("uncoupled_free", "IPC_nl_corr"), ("uncoupled_pinned", "IPC_nl_corr")]):
+    # Full-coords N=8 Coulomb vs local_input_fd and uncoupled_free
+    for idx, (ref_m, task) in enumerate([("local_input_fd", "IPC_nl_corr"), ("uncoupled_free", "IPC_nl_corr"), ("uncoupled_pinned", "IPC_nl_corr")]):
         a = {int(r["seed"]): float(r["value"]) for r in ctrl if r["model"] == "coulomb_full_coords" and r["dim_group"] == "D=24" and int(r["N_ref"]) == 8 and r["task"] == task}
         b = {int(r["seed"]): float(r["value"]) for r in ctrl if r["model"] == ref_m and r["dim_group"] == "D=24" and int(r["N_ref"]) == 8 and r["task"] == task}
         add_pair(f"N8_coulomb_D24_vs_{ref_m}_{task}", "controls_D24", a, b, 40 + idx)
@@ -144,4 +144,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    if (Path(__file__).resolve().parents[2] / "run_prc04.py").exists():
+        raise SystemExit("Use run_prc04.py with a new run ID to protect the archive.")
     main()

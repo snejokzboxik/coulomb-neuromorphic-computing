@@ -57,7 +57,7 @@ def _get_eq_model(n: int):
 
 
 def _score_model(model_name, dim_label, X_splits, u_splits, Y_dict, wash, seed, n_ref):
-    ipc = compute_ipc(X_splits, u_splits, wash=wash, max_lag=12, n_surr=16, q=0.999, seed=3100 + seed)
+    ipc = compute_ipc(X_splits, u_splits, wash=wash, max_lag=12, n_surr=199, q=0.95, seed=3100 + seed)
     rows = [
         dict(seed=seed, model=model_name, dim_group=dim_label, dim=X_splits[0].shape[1], N_ref=n_ref, metric="MC_lin_corr", task="MC_lin_corr", value=ipc["MC_lin_corr"], status=0),
         dict(seed=seed, model=model_name, dim_group=dim_label, dim=X_splits[0].shape[1], N_ref=n_ref, metric="IPC_nl_corr", task="IPC_nl_corr", value=ipc["IPC_nl_corr"], status=0),
@@ -71,32 +71,28 @@ def _score_model(model_name, dim_label, X_splits, u_splits, Y_dict, wash, seed, 
 
 
 def _run_linearized_splits(eq_pack, u_splits, wash, seed, sigma_um=0.5, eps=1e-3):
-    """Exact tangent-linearized RF+Coulomb crystal along the true periodic u=0 orbit.
-
-    Computes delta_r(t) = (r(eps*u) - r(0)) / eps with pure linear Stokes-Cunningham drag
-    (drag=0) and matched temperature/camera-noise variance at the exact operating point.
-    """
-    P, _, _, _, _, _, _, _ = eq_pack
+    """Local input derivative about the same noisy trajectory, not a global linear model."""
+    P = eq_pack[0]
     outs = []
     for j, u in enumerate(u_splits):
-        S0, f_ref, h = build_drive(np.zeros_like(u), encoding="combined", prep=120, steps=64)
-        Se, _, _ = build_drive(u * eps, encoding="combined", prep=120, steps=64)
-        start = initial(len(P), center(G_NOM, P, 260.0), 13)
-        y0, st0 = evolve(G_NOM, P, start, S0, f_ref, h, 0, 0.0, 1.0, 0.0, 0, 0.0, 1)
-        ye, ste = evolve(G_NOM, P, start, Se, f_ref, h, 0, 0.0, 1.0, 296.0 * (eps * eps), 81000 + seed * 10 + j, 0.0, 1)
-        if st0[0] != 0 or ste[0] != 0:
-            return None
-        dy = (ye[120 + wash :] - y0[120 + wash :]) / eps
-        # Re-add base equilibrium offset so readout geometry is identical to full crystal
-        ys = y0[120 + wash :] + dy
+        states = []
+        for factor in (0.0, eps, -eps):
+            ys, _, st = run_single_split(
+                P, u*factor, encoding="combined", prep=120, wash=wash, steps=64,
+                temp=296., sigma_um=0., drag=1, seed_init=13,
+                seed_therm=82000+seed*10+j)
+            if st[0] or not np.isfinite(ys).all():
+                return None
+            states.append(ys)
+        ys = states[0] + (states[1]-states[2])/(2*eps)
         if sigma_um > 0:
             ys = ys.copy()
-            ys[:, :, :3] += np.random.default_rng(91000 + seed * 10 + j).normal(size=ys[:, :, :3].shape) * (sigma_um * 1e-3)
+            ys[:, :, :3] += np.random.default_rng(92000 + seed * 10 + j).normal(size=ys[:, :, :3].shape) * (sigma_um * 1e-3)
         outs.append(extract_readouts(ys))
     return outs
 
 
-def _run_physical_splits(P, u_splits, wash, seed, coupling=1.0, samples=1, sigma_um=0.5, temp=296.0, dc_offsets=None):
+def _run_physical_splits(P, u_splits, wash, seed, coupling=1.0, samples=1, sigma_um=0.5, temp=296.0, dc_offsets=None, failure=None):
     outs = []
     for j, u in enumerate(u_splits):
         if dc_offsets is None:
@@ -106,6 +102,7 @@ def _run_physical_splits(P, u_splits, wash, seed, coupling=1.0, samples=1, sigma
                 seed_therm=82000 + seed * 10 + j, seed_cam=92000 + seed * 10 + j,
             )
             if st[0] != 0:
+                if failure is not None: failure.append(int(st[0]))
                 return None
             outs.append(extract_readouts(ys, ysub))
         else:
@@ -168,7 +165,8 @@ def _job(args):
     for n, eqp in ((4, eq4), (8, eq8)):
         P = make_particles(n)
         f_full = _run_physical_splits(P, u_sp, wash, seed, coupling=1.0)
-        f_unc = _run_physical_splits(P, u_sp, wash, seed, coupling=0.0)
+        failure = []
+        f_unc = _run_physical_splits(P, u_sp, wash, seed, coupling=0.0, failure=failure)
         f_pin = _run_physical_splits(P, u_sp, wash, seed, coupling=0.0, dc_offsets=pinned_8[:n])
         f_lin = _run_linearized_splits(eqp, u_sp, wash, seed)
 
@@ -193,21 +191,21 @@ def _job(args):
             rows.extend(_score_model("uncoupled_free", "D=6", fit_transform_pca([f["coords"] for f in f_unc], 6), u_sp, Y_iid, wash, seed, n))
             rows.extend(_score_model("uncoupled_free", f"D={3*n}", [f["coords"] for f in f_unc], u_sp, Y_iid, wash, seed, n))
         else:
-            rows.append(dict(seed=seed, model="uncoupled_free", dim_group=f"D={3*n}", dim=3 * n, N_ref=n, metric="status", task="collapse", value=2.0, status=2))
+            rows.append(dict(seed=seed, model="uncoupled_free", dim_group=f"D={3*n}", dim=3 * n, N_ref=n, metric="status", task="collapse" if failure[0]==2 else "exit", value=float(failure[0]), status=failure[0]))
         if f_pin is not None:
             rows.extend(_score_model("uncoupled_pinned", "D=6", fit_transform_pca([f["coords"] for f in f_pin], 6), u_sp, Y_iid, wash, seed, n))
             rows.extend(_score_model("uncoupled_pinned", f"D={3*n}", [f["coords"] for f in f_pin], u_sp, Y_iid, wash, seed, n))
         if f_lin is not None:
-            rows.extend(_score_model("linearized_eq", "D=6", fit_transform_pca([f["coords"] for f in f_lin], 6), u_sp, Y_iid, wash, seed, n))
-            rows.extend(_score_model("linearized_eq", f"D={3*n}", [f["coords"] for f in f_lin], u_sp, Y_iid, wash, seed, n))
+            rows.extend(_score_model("local_input_fd", "D=6", fit_transform_pca([f["coords"] for f in f_lin], 6), u_sp, Y_iid, wash, seed, n))
+            rows.extend(_score_model("local_input_fd", f"D={3*n}", [f["coords"] for f in f_lin], u_sp, Y_iid, wash, seed, n))
             if n == 8:
-                rows.extend(_score_model("linearized_eq", "D=12", fit_transform_pca([f["coords"] for f in f_lin], 12), u_sp, Y_iid, wash, seed, n))
+                rows.extend(_score_model("local_input_fd", "D=12", fit_transform_pca([f["coords"] for f in f_lin], 12), u_sp, Y_iid, wash, seed, n))
     return rows
 
 
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    print("[controls04] Computing exact equilibrium Jacobians for N=4 and N=8...", flush=True)
+    print("[controls04] Computing reference Jacobians for N=4 and N=8...", flush=True)
     eq4 = _get_eq_model(4)
     eq8 = _get_eq_model(8)
     jobs = [(s, eq4, eq8) for s in range(CFG["seeds_confirm"])]
@@ -218,7 +216,7 @@ def main() -> None:
             all_rows.extend(rr)
     _write(OUT_DIR / "controls_matched.csv", all_rows)
 
-    for m in ("direct_linear", "delay_line", "esn_0.85", "single_particle", "uncoupled_free", "uncoupled_pinned", "linearized_eq", "coulomb_full_lin", "coulomb_full_moments"):
+    for m in ("direct_linear", "delay_line", "esn_0.85", "single_particle", "uncoupled_free", "uncoupled_pinned", "local_input_fd", "coulomb_full_lin", "coulomb_full_moments"):
         sub = [r for r in all_rows if r["model"] == m and r["dim_group"] == "D=6" and r["task"] in ("MC_lin_corr", "IPC_nl_corr", "narma10") and (r["N_ref"] in (0, 1, 8))]
         if sub:
             mc = np.mean([r["value"] for r in sub if r["task"] == "MC_lin_corr"])
@@ -229,4 +227,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    if (Path(__file__).resolve().parents[2] / "run_prc04.py").exists():
+        raise SystemExit("Use run_prc04.py with a new run ID to protect the archive.")
     main()

@@ -16,8 +16,8 @@
   "ridge_grid": [1e-6, 1e-4, 1e-2, 0.1, 1.0, 10.0, 100.0, 1000.0],
   "ipc_max_lag": 12,
   "ipc_max_deg": 3,
-  "ipc_surrogates": 20,
-  "ipc_q": 0.999,
+  "ipc_surrogates": 199,
+  "ipc_q": 0.95,
   "nominal": {
     "A": 2500.0,
     "f": 80.0,
@@ -35,7 +35,7 @@
   "encodings": ["am", "cap", "combined", "fm", "dip_cap", "time_code"],
   "eta_air_Pas": 1.82e-5,
   "rho_air_kgm3": 1.2,
-  "mfp_m": 1.32e-7,
+  "mfp_m": 6.6e-8,
   "particle": {
     "material": "SiO2",
     "d_um": 40.0,

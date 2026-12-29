@@ -3,7 +3,7 @@
 Reuses the audited 5-electrode vertical quadrupole solver in src/v02/motion.py
 without modifying any historical code or archive. Provides:
   - Strictly causal continuous RF drives across 6 encodings + finite bandwidth filter
-  - Full RF dynamics, pair Oseen hydrodynamic drag, and exact equilibrium linearization
+  - Full RF dynamics, pair Oseen hydrodynamic drag, and local response controls
   - Linear & nonlinear readout decomposition + leak-free PCA & Ridge regression
   - Surrogate-thresholded Information Processing Capacity (Legendre degrees 1-3)
   - Full 9-task temporal benchmark suite (incl. AR(2), waveform, Mackey-Glass)
@@ -59,8 +59,6 @@ def apply_causal_lpf(S_cycles: np.ndarray, f_ref: float, steps: int, tau_ms: flo
     decay_full = np.exp(-dt_ms / tau_ms)
     for col in (0, 1, 2, 3):
         vals = S_cycles[:, col]
-        if np.allclose(vals, vals[0]):
-            continue
         prev = float(vals[0])
         out = np.empty(len(S_cycles) * k, dtype=float)
         for idx in range(len(S_cycles)):
@@ -95,6 +93,11 @@ def build_drive(
     df = CFG["nominal"]["df"] * gain
     dDip = CFG["nominal"]["dDip"] * gain
 
+    if steps < 1 or sym_cycles < 1 or prep < 0 or tau_ms < 0 or not np.isfinite(u).all():
+        raise ValueError("invalid drive")
+    if encoding == 'time_code' and (v_slots < 1 or steps % v_slots or
+                                    (mask is not None and len(mask) != v_slots)):
+        raise ValueError("slot count must match mask and divide steps")
     n_u = len(u)
     n_tot = prep + n_u * sym_cycles
     S = drive(n_tot, A, f, dc)
@@ -152,7 +155,7 @@ def _check_bounds(S: np.ndarray) -> None:
 
 
 @njit(cache=True, nogil=True)
-def evolve_oseen(G, P, X, S, ref, steps=64, drag=1, flow=0.0, coupling=1.0, temp=0.0, seed=0, phase=0.0, samples=1):
+def evolve_oseen(G, P, X, S, ref, steps=64, drag=1, flow=0.0, coupling=1.0, temp=0.0, seed=0, phase=0.0, samples=1, viscosity=1.82e-5):
     """Full RF integrator with first-order pair Oseen hydrodynamic backflow correction."""
     n = len(P)
     x = X.copy()
@@ -254,7 +257,7 @@ def evolve_oseen(G, P, X, S, ref, steps=64, drag=1, flow=0.0, coupling=1.0, temp
                 r += (x[i, b + 3] - v_back[i, b]) ** 2
             speed = sqrt(r) * 0.001
             peak = max(peak, speed)
-            Re = 1.2 * speed * P[i, 2] / 1.82e-5
+            Re = 1.2 * speed * P[i, 2] / viscosity
             gamma = P[i, 3]
             if drag == 0:
                 gamma *= 1.0 + 1.257 * 132e-9 / P[i, 2]
@@ -282,7 +285,7 @@ def evolve_oseen(G, P, X, S, ref, steps=64, drag=1, flow=0.0, coupling=1.0, temp
 
 
 def compute_eq_jacobians(G, P, r_eq: np.ndarray, eps: float = 1e-4):
-    """Exact symmetric FD Jacobians (3N, 3N) at equilibrium positions r_eq for DC, RF, and Coulomb."""
+    """Central FD Jacobians (3N, 3N) at equilibrium positions r_eq for DC, RF, and Coulomb."""
     n = len(P)
     dim = 3 * n
     J_dc = np.zeros((dim, dim))
@@ -343,7 +346,7 @@ def compute_eq_jacobians(G, P, r_eq: np.ndarray, eps: float = 1e-4):
 @njit(cache=True, nogil=True)
 def evolve_linearized(r_eq_flat, J_coul, J_dc, J_rf, F_dc0, F_rf0, F_dip0, gamma_vec, m_vec,
                       S, A0, dc0, ref, steps=64, temp=0.0, seed=0, samples=1):
-    """Exact tangent-linearized dynamics around the interacting crystal operating point."""
+    """Legacy frozen-coefficient approximation (unused in audited controls) around the interacting crystal operating point."""
     dim = len(r_eq_flat)
     n = dim // 3
     dr = np.zeros(dim)
@@ -413,9 +416,13 @@ def run_single_split(
     oseen: bool = False,
     start: np.ndarray | None = None,
     G=None,
+    viscosity=ETA_AIR,
     check_bounds: bool = True,
 ):
     """Run one uninterrupted causal stream and return (y_sym, y_sub, status)."""
+    if viscosity <= 0: raise ValueError("viscosity must be positive")
+    if samples < 1 or steps % samples or not 0 <= wash < len(u):
+        raise ValueError("invalid samples or wash")
     if G is None:
         G = G_NOM
     n = len(P)
@@ -428,7 +435,7 @@ def run_single_split(
     if tau_ms > 0.0:
         eff_samples = 1
         y_all, st = (evolve_oseen if oseen else evolve)(
-            G, P, start, S, ref, h, drag, flow, coupling, temp, seed_therm, 0.0, eff_samples
+            G, P, start, S, ref, h, drag, flow, coupling, temp, seed_therm, 0.0, eff_samples, viscosity
         )
         if st[0] != 0:
             return None, None, st
@@ -449,7 +456,7 @@ def run_single_split(
     else:
         eff_samples = 1 if encoding == "time_code" else samples
         y_all, st = (evolve_oseen if oseen else evolve)(
-            G, P, start, S, ref, h, drag, flow, coupling, temp, seed_therm, 0.0, eff_samples
+            G, P, start, S, ref, h, drag, flow, coupling, temp, seed_therm, 0.0, eff_samples, viscosity
         )
         if st[0] != 0:
             return None, None, st
@@ -560,7 +567,8 @@ def fit_ridge(X_splits: list[np.ndarray], Y_splits: list[np.ndarray], ridge_grid
 
 
 def _legendre_basis(u_full: np.ndarray, wash: int, max_lag: int = 12):
-    """Build orthonormal Legendre polynomial targets on u in [-1, 1]."""
+    """Build orthogonal (not unit-normalized) Legendre polynomial targets on u in [-1, 1]."""
+    if wash < max_lag: raise ValueError("wash shorter than lag")
     lags = np.column_stack([np.roll(u_full, k) for k in range(max_lag + 1)])
     p1 = lags  # 0..max_lag
     p2 = 0.5 * (3.0 * lags * lags - 1.0)
@@ -606,13 +614,50 @@ def _legendre_basis(u_full: np.ndarray, wash: int, max_lag: int = 12):
     return Y, slices
 
 
+def _target_codes(m):
+    # (lag, degree) factors in exactly the order of _legendre_basis
+    codes = [(k,1,0,0,0) for k in range(m+1)]
+    codes += [(k,2,0,0,0) for k in range(1,min(m,10)+1)]
+    codes += [(i,1,j,1,0) for i in range(1,min(m,8)+1) for j in range(1,i)]
+    codes += [(k,3,0,0,0) for k in range(1,min(m,6)+1)]
+    codes += [(i,2,j,1,0) for i in range(1,min(m,4)+1) for j in range(1,min(m,4)+1) if i!=j]
+    codes += [(i,1,j,1,k) for i in range(1,min(m,5)+1)
+              for j in range(i+1,min(m,5)+1) for k in range(j+1,min(m,5)+1)]
+    return np.array(codes, dtype=np.int64)
+
+
+def _max_null(perms, wash, m, preds):
+    return _permutation_kernel(perms, wash, _target_codes(m), preds)
+
+
+@njit(cache=True, nogil=True, fastmath=True)
+def _permutation_kernel(perms, wash, codes, preds):
+    out = np.zeros(len(perms))
+    n = preds.shape[1]
+    for r in range(len(perms)):
+        x = perms[r]
+        b = np.vstack((np.ones_like(x),x,(3*x*x-1)/2,(5*x*x*x-3*x)/2))
+        for col in range(len(codes)):
+            i,a,j,c,k = codes[col]
+            third = int(k>0)
+            total = sq = err = 0.
+            for t in range(n):
+                u = wash+t
+                v = b[a,u-i]*b[c,u-j]*b[third,u-k]
+                total += v
+                sq += v*v
+                err += (preds[col,t]-v)**2
+            out[r] = max(out[r], 1-err/max(sq-total*total/n,1.e-12*n))
+    return out
+
+
 def compute_ipc(
     X_splits: list[np.ndarray],
     u_splits: list[np.ndarray],
     wash: int = 120,
     max_lag: int = 12,
-    n_surr: int = 20,
-    q: float = 0.999,
+    n_surr: int = 199,
+    q: float = 0.95,
     seed: int = 999,
 ) -> dict:
     """Compute raw and surrogate-thresholded IPC decomposition + lag profile + PR."""
@@ -628,20 +673,22 @@ def compute_ipc(
 
     # Surrogate finite-sample null using shifted/permuted independent streams
     rng = np.random.default_rng(seed)
-    null_vals = []
-    for _ in range(n_surr):
-        s_u = [rng.permutation(u) for u in u_splits]
-        Ys = [s_u[j][wash:, None] for j in range(3)]
-        ps, _, _ = fit_ridge(X_splits, Ys)
-        rs = 1.0 - float(np.mean((ps[:, 0] - Ys[2][:, 0]) ** 2) / max(np.var(Ys[2][:, 0]), 1e-12))
-        null_vals.append(max(0.0, rs))
-    eps_null = float(np.quantile(null_vals, q)) if null_vals else 0.0
-    # Theoretical Dambre-style conservative bound: 2 * D_eff / T_test
+    # Conditional global-null screen. Reconstruct all targets from each
+    # permuted iid test stream, keeping the TRAIN/VALID-selected weights fixed.
+    if not 0 < q < 1 or n_surr < 1:
+        raise ValueError("invalid permutation settings")
+    order = int(np.ceil(q * (n_surr + 1)))
+    if order > n_surr:
+        raise ValueError("more permutations needed for the requested quantile")
+    else:
+        permutations = np.stack([rng.permutation(u_splits[2]) for _ in range(n_surr)])
+        null = _max_null(permutations, wash, max_lag, np.ascontiguousarray(pred_t.T))
+        eps_null = float(np.sort(null)[order-1])
     pr = participation_ratio(X_splits[0])
     dambre_floor = float(2.0 * max(1.0, pr) / len(yt))
-    eps_eff = max(eps_null, 1e-4)
+    eps_eff = max(eps_null, 0.0)
 
-    r2_corr = np.where(r2_raw >= eps_eff, r2_raw, 0.0)
+    r2_corr = np.where(r2_raw > eps_eff, r2_raw, 0.0)
     return dict(
         lag0_raw=float(r2_raw[slices["lag0"]].sum()),
         lag0_corr=float(r2_corr[slices["lag0"]].sum()),
@@ -683,7 +730,7 @@ def ar2_stream(length: int, seed: int) -> tuple[np.ndarray, np.ndarray]:
     for t in range(2, len(x)):
         x[t] = 0.6 * x[t - 1] - 0.3 * x[t - 2] + 0.5 * eps[t]
     x = x[200:]
-    u = np.clip(x / (np.max(np.abs(x)) + 1e-12), -1.0, 1.0)
+    u = np.clip(x / (1.5), -1.0, 1.0)
     return u[:-1], u[1:]
 
 
@@ -702,7 +749,7 @@ def mackey_glass_stream(length: int, seed: int, tau: int = 17, dt: float = 0.5) 
         x[i + 1] = x[i] + dt * dx
     s = x[delay + burn * sub :: sub]
     s = s[: length + 6]
-    mu, sc = s.mean(), max(np.max(np.abs(s - s.mean())), 1e-9)
+    mu, sc = 0.85, 0.85
     sn = np.clip((s - mu) / sc, -1.0, 1.0)
     return sn[:length], sn[1 : length + 1], sn[5 : length + 5]
 
@@ -737,6 +784,7 @@ def make_uniform_splits(seed: int, sizes=None, wash: int | None = None) -> list[
 
 def make_iid_targets(u_full: np.ndarray, wash: int) -> dict[str, tuple[np.ndarray, str]]:
     """Build causal benchmark targets from an i.i.d. uniform stream u in [-1, 1]."""
+    if wash < 10: raise ValueError("wash shorter than lag")
     lags = np.column_stack([np.roll(u_full, k) for k in range(1, 11)])
     out = {
         "recon_1": (lags[wash:, 0:1], "reg"),
@@ -781,6 +829,7 @@ def digital_control_features(u_splits: list[np.ndarray], name: str, dim: int, wa
     if name == "direct_linear":
         return [u[wash:, None] for u in u_splits]
     if name == "delay_line":
+        if dim > wash + 1: raise ValueError("wash shorter than delay line")
         return [np.column_stack([np.roll(u, k) for k in range(dim)])[wash:] for u in u_splits]
     if name == "random_pred":
         rng = np.random.default_rng(seed + 511)

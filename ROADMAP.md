@@ -1,5 +1,9 @@
 # Research roadmap
 
+[Audit of PR #34](reports/INDEPENDENT_AUDIT_RU.md) · [Corrected PRC estimates](reports/BENCHMARK_AUDIT_RU.md) · [Laboratory gates](reports/EXPERIMENTAL_FEASIBILITY_RU.md)
+
+The next decision is whether a calibrated trap can realize the simulated signal and observation protocol. Hardware feasibility remains open. Prioritize repeatability and matched readout budgets over digital rankings.
+
 ## Archived numerical work
 
 |Series|Evidence|Boundary|

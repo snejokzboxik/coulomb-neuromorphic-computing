@@ -56,62 +56,6 @@ def _tag(ax, idx: int, x: float = -0.14, y: float = 1.06) -> None:
     ax.text(x, y, f"({chr(97 + idx)})", fontweight="bold", fontsize=8.5, transform=ax.transAxes)
 
 
-def fig01_literature() -> None:
-    rows = _read("literature_platforms")
-    fig, (a, b) = plt.subplots(1, 2, figsize=(7.6, 3.0), layout="constrained")
-    _tag(a, 0)
-    _tag(b, 1)
-
-    colors = {"Hardware": C_BLUE, "Experiment": C_TEAL, "Simulation": C_VERM}
-    for r in rows:
-        is_this = "this" in r["platform"]
-        mk = "*" if is_this else "o"
-        sz = 120 if is_this else 48
-        col = C_DARK if is_this else colors.get(r["media"], C_GRAY)
-        a.scatter(float(r["timescale_s"]), float(r["nodes_eff"]), s=sz, marker=mk, color=col, edgecolor="white", linewidth=0.5, zorder=4 if is_this else 3)
-        short = r["platform"].replace(" (this)", "")
-        dx, dy, ha = 1.15, 1.06, "left"
-        if "MEMS delay" in short:
-            dy, ha = 0.72, "center"
-        elif "Photonic" in short:
-            dx, dy = 1.25, 0.75
-        elif "Image-driven" in short:
-            dx, dy, ha = 0.80, 1.20, "right"
-        elif "Hybrid RF" in short:
-            dx, dy, ha = 0.82, 0.68, "right"
-        elif "RF Coulomb" in short:
-            dx, dy, ha = 1.32, 0.88, "left"
-        elif "Duffing" in short:
-            dx, dy, ha = 0.82, 1.28, "right"
-        elif "Trapped-ion" in short:
-            dx, dy, ha = 1.20, 1.18, "left"
-        a.text(float(r["timescale_s"]) * dx, float(r["nodes_eff"]) * dy, short, fontsize=5.5, ha=ha, color=C_DARK if is_this else "#334155")
-
-    a.set_xscale("log")
-    a.set_yscale("log")
-    a.set_xlim(3e-7, 12.0)
-    a.set_ylim(7, 1100)
-    a.set(xlabel="Characteristic timescale (s)", ylabel="Effective nodes / readouts", title="Physical RC platform landscape")
-    for lbl, col in [("Experiment / HW", C_TEAL), ("Simulation", C_VERM), ("V0.4 study", C_DARK)]:
-        a.scatter([], [], color=col, marker="*" if "V0.4" in lbl else "o", s=50 if "V0.4" in lbl else 32, label=lbl)
-    a.legend(frameon=False, loc="upper right", fontsize=5.9)
-
-    # Panel b: Domain coverage count
-    years = np.array([int(r["year"]) for r in rows])
-    y_bins = [2011, 2016, 2020, 2024, 2027]
-    labels = ["2011–15", "2016–19", "2020–23", "2024–26"]
-    hw_c = [sum(1 for r in rows if y0 <= int(r["year"]) < y1 and r["media"] in ("Hardware", "Experiment")) for y0, y1 in zip(y_bins[:-1], y_bins[1:])]
-    sim_c = [sum(1 for r in rows if y0 <= int(r["year"]) < y1 and r["media"] == "Simulation") for y0, y1 in zip(y_bins[:-1], y_bins[1:])]
-    x = np.arange(len(labels))
-    b.bar(x, hw_c, width=0.58, color=C_TEAL, label="Experiment / HW")
-    b.bar(x, sim_c, width=0.58, bottom=hw_c, color=C_VERM, label="Simulation")
-    b.set_xticks(x, labels)
-    b.set_ylim(0, max(h + s for h, s in zip(hw_c, sim_c)) + 1.5)
-    b.set(xlabel="Publication period", ylabel="Key curated primary sources", title="Chronology of cited baselines")
-    b.legend(frameon=False, loc="upper left")
-    _save("01_literature_map")
-
-
 def fig02_audit() -> None:
     conv = _read("integrator_conv")
     dop = _read("dop853_verify")
@@ -246,7 +190,7 @@ def fig04_benchmarks() -> None:
         ("single_particle", "1-sphere", 1),
         ("uncoupled_free", "Uncoupled", 8),
         ("uncoupled_pinned", "Pinned uncp.", 8),
-        ("linearized_eq", "Linear. eq.", 8),
+        ("local_input_fd", "Input FD", 8),
         ("coulomb_full_lin", "Coulomb PCA6", 8),
         ("coulomb_full_moments", "Coulomb mom6", 8),
     ]
@@ -483,7 +427,6 @@ def fig08_experimental() -> None:
 
 def main() -> None:
     for fn, name in [
-        (fig01_literature, "01_literature_map"),
         (fig02_audit, "02_audit_validation"),
         (fig03_memory, "03_memory_ipc"),
         (fig04_benchmarks, "04_benchmarks_controls"),
@@ -492,10 +435,12 @@ def main() -> None:
         (fig07_robustness, "07_robustness"),
         (fig08_experimental, "08_experimental_protocol"),
     ]:
-        if (DATA / f"{'literature_platforms' if name=='01_literature_map' else 'integrator_conv' if name=='02_audit_validation' else 'memory_readouts' if name=='03_memory_ipc' else 'controls_matched' if name=='04_benchmarks_controls' else 'param_map_Af' if name=='05_parameter_maps' else 'dynamics_lyapunov' if name=='06_dynamics_lyapunov' else 'robustness_sweep' if name=='07_robustness' else 'param_bandwidth'}.csv").exists():
+        if (DATA / f"{'integrator_conv' if name=='02_audit_validation' else 'memory_readouts' if name=='03_memory_ipc' else 'controls_matched' if name=='04_benchmarks_controls' else 'param_map_Af' if name=='05_parameter_maps' else 'dynamics_lyapunov' if name=='06_dynamics_lyapunov' else 'robustness_sweep' if name=='07_robustness' else 'param_bandwidth'}.csv").exists():
             fn()
             print(f"[figures04] Saved {name}.{{png,svg}}", flush=True)
 
 
 if __name__ == "__main__":
+    if (Path(__file__).resolve().parents[2] / "run_prc04.py").exists():
+        raise SystemExit("Use run_prc04.py with a new run ID to protect the archive.")
     main()

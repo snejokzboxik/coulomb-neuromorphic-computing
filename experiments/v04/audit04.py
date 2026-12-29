@@ -43,7 +43,7 @@ def check_units_and_causality() -> list[dict]:
     gamma0 = float(P[0, 3])
     tau_ms = 1000.0 / gamma0
     d_m = float(P[0, 2])
-    Kn = MFP_AIR / d_m
+    Kn = 2 * MFP_AIR / d_m
     Cc = 1.0 + 1.257 * Kn
     v_typ = 0.05  # 50 mm/s peak micromotion
     Re_typ = RHO_AIR * v_typ * d_m / ETA_AIR
@@ -51,7 +51,7 @@ def check_units_and_causality() -> list[dict]:
     rows.append(dict(check="qm_C_per_kg", value=round(qm, 8), expected=1.73857e-4, tol=1e-6, passed=int(abs(qm - 1.73857e-4) < 1e-6), note="80000 e"))
     rows.append(dict(check="gamma0_s-1", value=round(gamma0, 4), expected=92.69, tol=0.2, passed=int(abs(gamma0 - 92.69) < 0.2), note="Stokes + Cunningham"))
     rows.append(dict(check="relax_tau_ms", value=round(tau_ms, 4), expected=10.79, tol=0.05, passed=int(abs(tau_ms - 10.79) < 0.05), note="1/gamma0"))
-    rows.append(dict(check="Knudsen_number", value=round(Kn, 6), expected=0.0033, tol=5e-4, passed=int(abs(Kn - 0.0033) < 5e-4), note="mfp=132 nm / 40 um"))
+    rows.append(dict(check="Knudsen_number", value=round(Kn, 6), expected=0.0033, tol=5e-4, passed=int(abs(Kn - 0.0033) < 5e-4), note="2 x 66 nm / 40 um"))
     rows.append(dict(check="Cunningham_Cc", value=round(Cc, 6), expected=1.004148, tol=1e-4, passed=int(abs(Cc - 1.004148) < 1e-4), note="1+1.257*Kn"))
     rows.append(dict(check="Re_at_50mms", value=round(Re_typ, 5), expected=0.13187, tol=1e-3, passed=int(abs(Re_typ - 0.13187) < 1e-3), note="Schiller-Naumann active"))
 
@@ -69,8 +69,8 @@ def check_units_and_causality() -> list[dict]:
             yb, stb = evolve(G_NOM, P4, x0, Sb, ref_b, hb, 1, 0.0, 1.0, 0.0, 0, 0.0, 1)
             mult = 4 if enc == "time_code" else 1
             cut = (20 + 40) * mult * (32 // mult if tau > 0 else 1)
-            # Check strictly BEFORE boundary (cut - 1) so right-step boundary pulse does not enter
-            diff = float(np.max(np.abs(ya[: cut - 1] - yb[: cut - 1])))
+            # Include the state at the final causal boundary.
+            diff = float(np.max(np.abs(ya[: cut] - yb[: cut])))
             ok = int(sta[0] == 0 and stb[0] == 0 and diff == 0.0)
             rows.append(dict(check=f"causality_{enc}_tau{int(tau)}", value=diff, expected=0.0, tol=0.0, passed=ok, note="bitwise prefix match"))
 
@@ -91,7 +91,7 @@ def check_units_and_causality() -> list[dict]:
     for dim in (3, 6, 12, 24):
         Xr = [rng.normal(size=(900, dim)), rng.normal(size=(350, dim)), rng.normal(size=(500, dim))]
         ur = [rng.uniform(-1.0, 1.0, 900 + 120), rng.uniform(-1.0, 1.0, 350 + 120), rng.uniform(-1.0, 1.0, 500 + 120)]
-        res = compute_ipc(Xr, ur, wash=120, max_lag=12, n_surr=20, q=0.999, seed=700 + dim)
+        res = compute_ipc(Xr, ur, wash=120, max_lag=12, n_surr=199, q=0.95, seed=700 + dim)
         rows.append(dict(
             check=f"ipc_null_inflation_D{dim}",
             value=round(res["IPC_tot_raw"], 5),
@@ -139,7 +139,7 @@ def integrator_convergence() -> list[dict]:
                     break
                 Xs.append(ys[:, :, :3].reshape(len(ys), -1))
             if ok:
-                ipc = compute_ipc(Xs, splits, wash=60, max_lag=10, n_surr=10, seed=900 + h)
+                ipc = compute_ipc(Xs, splits, wash=60, max_lag=10, n_surr=199, q=0.95, seed=900 + h)
                 mc_lin = ipc["MC_lin_corr"]
                 ipc_nl = ipc["IPC_nl_corr"]
             else:
@@ -210,19 +210,18 @@ def dop853_crosscheck() -> list[dict]:
 
 
 def literature_table() -> list[dict]:
-    """Curated table of verified primary PRC literature platforms & benchmarks."""
+    """Qualitative sources only. Cross-platform timing and node counts withdrawn."""
     return [
-        dict(platform="Photonic delay", ref="Appeltant et al., Nat. Commun. 2011", doi="10.1038/ncomms1476", domain="Optoelectronic", media="Hardware", timescale_s=1e-6, nodes_eff=400, typical_task="Spoken digits / Santa Fe", year=2011),
-        dict(platform="MEMS oscillator", ref="Coulombe et al., PLOS ONE 2017", doi="10.1371/journal.pone.0178663", domain="Mechanical", media="Simulation", timescale_s=1e-3, nodes_eff=100, typical_task="Parity / spoken digits", year=2017),
-        dict(platform="MEMS delay-coupled", ref="Dion et al., J. Appl. Phys. 2018", doi="10.1063/1.5038038", domain="Mechanical", media="Experiment", timescale_s=1e-3, nodes_eff=400, typical_task="Parity / NARMA / spoken digits", year=2018),
-        dict(platform="Soft compliant body", ref="Hauser et al., Biol. Cybern. 2012", doi="10.1007/s00422-012-0516-4", domain="Mechanical", media="Simulation", timescale_s=1e-1, nodes_eff=40, typical_task="NARMA / Volterra", year=2012),
-        dict(platform="Duffing oscillator array", ref="Jensen et al., JCND 2021", doi="10.1115/1.4051088", domain="Nonlinear osc.", media="Simulation", timescale_s=1e-2, nodes_eff=30, typical_task="IPC / memory-nonlinearity", year=2021),
-        dict(platform="Active matter swarms", ref="Lymburn et al., Chaos 2021", doi="10.1063/5.0039745", domain="Active matter", media="Simulation", timescale_s=1e-1, nodes_eff=100, typical_task="MC / forecasting", year=2021),
-        dict(platform="Colloidal oscillators", ref="Heuthe et al., Commun. AI 2026", doi="10.1038/s44488-026-00001-3", domain="Colloidal", media="Experiment", timescale_s=1.0, nodes_eff=30, typical_task="Mackey-Glass / anomaly", year=2026),
-        dict(platform="Trapped-ion quantum RC", ref="Angelatos et al., PRX 2021", doi="10.1103/PhysRevX.11.041062", domain="Quantum trap", media="Simulation", timescale_s=1e-5, nodes_eff=20, typical_task="Quantum state readout", year=2021),
-        dict(platform="Image-driven 1-sphere RF", ref="Romanova et al., RAMT 2026", doi="10.17586/2687-0568-2026-8-3-151-158", domain="RF trap (air)", media="Simulation", timescale_s=1.25e-2, nodes_eff=64, typical_task="m/Q estimation", year=2026),
-        dict(platform="Hybrid RF+optical Ising", ref="Soboleva et al., IEEE Magn. Lett. 2026", doi="10.1109/LMAG.2026.3706952", domain="Hybrid trap", media="Simulation", timescale_s=1e-2, nodes_eff=16, typical_task="Ising / spatial bifurcation", year=2026),
-        dict(platform="RF Coulomb crystal PRC (this)", ref="V0.4 study (2026)", doi="local", domain="RF trap (air)", media="Simulation", timescale_s=1.25e-2, nodes_eff=24, typical_task="MC / IPC / NARMA / MG", year=2026),
+        dict(platform="Photonic delay", ref="Appeltant et al., Nat. Commun. 2011", doi="10.1038/ncomms1476", domain="Optoelectronic", media="Hardware", typical_task="Spoken digits / Santa Fe", year=2011),
+        dict(platform="MEMS oscillator", ref="Coulombe et al., PLOS ONE 2017", doi="10.1371/journal.pone.0178663", domain="Mechanical", media="Simulation", typical_task="Parity / spoken digits", year=2017),
+        dict(platform="MEMS delay-coupled", ref="Dion et al., J. Appl. Phys. 2018", doi="10.1063/1.5038038", domain="Mechanical", media="Experiment", typical_task="Parity / NARMA / spoken digits", year=2018),
+        dict(platform="Soft compliant body", ref="Hauser et al., Biol. Cybern. 2012", doi="10.1007/s00422-012-0516-4", domain="Mechanical", media="Simulation", typical_task="NARMA / Volterra", year=2012),
+        dict(platform="Duffing oscillator array", ref="Jensen et al., JCND 2021", doi="10.1115/1.4051088", domain="Nonlinear osc.", media="Simulation", typical_task="IPC / memory-nonlinearity", year=2021),
+        dict(platform="Active matter swarms", ref="Lymburn et al., Chaos 2021", doi="10.1063/5.0039745", domain="Active matter", media="Simulation", typical_task="MC / forecasting", year=2021),
+        dict(platform="Colloidal oscillators", ref="Heuthe et al., Commun. AI 2026", doi="10.1038/s44488-026-00001-3", domain="Colloidal", media="Experiment", typical_task="Mackey-Glass / anomaly", year=2026),
+        dict(platform="Josephson oscillator RC", ref="Angelatos et al., PRX 2021", doi="10.1103/PhysRevX.11.041062", domain="Superconducting circuit", media="Simulation", typical_task="Quantum state readout", year=2021),
+        dict(platform="Hybrid RF+optical Ising", ref="Soboleva et al., IEEE Magn. Lett. 2026", doi="10.1109/LMAG.2026.3706952", domain="Hybrid trap", media="Simulation", typical_task="Ising / spatial bifurcation", year=2026),
+        dict(platform="RF Coulomb crystal PRC (this)", ref="V0.4 study (2026)", doi="local", domain="RF trap (air)", media="Simulation", typical_task="MC / IPC / NARMA / MG", year=2026),
     ]
 
 
@@ -262,4 +261,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    if (Path(__file__).resolve().parents[2] / "run_prc04.py").exists():
+        raise SystemExit("Use run_prc04.py with a new run ID to protect the archive.")
     main()

@@ -1,0 +1,26 @@
+check,value,expected,tol,passed,note
+mass_40um_SiO2_ng,73.72271,73.72271,0.001,1,rho=2200 kg/m3
+qm_C_per_kg,0.00017386,0.000173857,1e-06,1,80000 e
+gamma0_s-1,92.6837,92.69,0.2,1,Stokes + Cunningham
+relax_tau_ms,10.7894,10.79,0.05,1,1/gamma0
+Knudsen_number,0.0033,0.0033,0.0005,1,2 x 66 nm / 40 um
+Cunningham_Cc,1.004148,1.004148,0.0001,1,1+1.257*Kn
+Re_at_50mms,0.13187,0.13187,0.001,1,Schiller-Naumann active
+causality_am_tau0,0.0,0.0,0.0,1,bitwise prefix match
+causality_am_tau2,0.0,0.0,0.0,1,bitwise prefix match
+causality_cap_tau0,0.0,0.0,0.0,1,bitwise prefix match
+causality_cap_tau2,0.0,0.0,0.0,1,bitwise prefix match
+causality_combined_tau0,0.0,0.0,0.0,1,bitwise prefix match
+causality_combined_tau2,0.0,0.0,0.0,1,bitwise prefix match
+causality_fm_tau0,0.0,0.0,0.0,1,bitwise prefix match
+causality_fm_tau2,0.0,0.0,0.0,1,bitwise prefix match
+causality_dip_cap_tau0,0.0,0.0,0.0,1,bitwise prefix match
+causality_dip_cap_tau2,0.0,0.0,0.0,1,bitwise prefix match
+causality_time_code_tau0,0.0,0.0,0.0,1,bitwise prefix match
+causality_time_code_tau2,0.0,0.0,0.0,1,bitwise prefix match
+no_test_leakage_ridge_pca,0.0,0.0,0.0,1,val preds & alphas invariant to test
+ipc_null_inflation_D3,0.02295,0.0,0.5,1,"raw=0.0230, corr=0.0000, eps=0.0091"
+ipc_null_inflation_D6,0.03896,0.0,0.5,1,"raw=0.0390, corr=0.0000, eps=0.0105"
+ipc_null_inflation_D12,0.06371,0.0,0.5,1,"raw=0.0637, corr=0.0000, eps=0.0133"
+ipc_null_inflation_D24,0.05601,0.0,0.5,1,"raw=0.0560, corr=0.0000, eps=0.0164"
+free_fall_gravity_sign,0.0,0.0,0.01,1,z=3.23359 exp=3.23359

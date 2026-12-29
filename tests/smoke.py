@@ -35,11 +35,14 @@ def smoke(work):
     (work/'figures/v03').mkdir(exist_ok=True)
     run('experiments/v03/figures.py')
     (work/'figures/v04').mkdir(exist_ok=True)
-    run('experiments/v04/figures04.py')
+    # Original platform ranking was withdrawn. Plot the seven data panels
+    # against corrected tables in the disposable working copy.
+    run('-c', "import sys; sys.path.insert(0,'experiments/v04'); import figures04 as f; "
+        "f.DATA=f.ROOT/'data/review'; f.main()")
     (work/'figures/v04_exp').mkdir(exist_ok=True)
     run('experiments/v04_exp/make_exp_figures.py')
     for folder, count in [('demo/fig',10), ('runs/review02/figures/v02',13),
-                          ('figures/audit_v02',1), ('figures/v02',3), ('figures',1), ('figures/v03',5), ('figures/v04',8), ('figures/v04_exp',4)]:
+                          ('figures/audit_v02',1), ('figures/v02',3), ('figures',1), ('figures/v03',5), ('figures/v04',7), ('figures/v04_exp',4)]:
         paths = list((work/folder).glob('*.png'))
         assert len(paths) == count, (folder, paths)
         for path in paths:
