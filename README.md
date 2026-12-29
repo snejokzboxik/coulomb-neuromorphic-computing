@@ -1,5 +1,7 @@
 # Coulomb neuromorphic computing
 
+[V0.3 · Trainable physical networks](reports/V03_FINAL_RU.md) — five conductors, continuous operation, seven benchmarks and digit transfer. [Results](data/v03) · [Reproduction](run_pnn03.py)
+
 [Five-electrode feasibility study](reports/THREE_RU.md) · Reservoir computing, trainable fields and excitable pairs. Current scope covers 1–8 particles.
 
 **Validation update** — [Numerical audit of 31de602](reports/AUDIT_V02_RU.md). Use the revised tables in data/audit_v02 for the audited comparisons. The tables in data/v02 are historical.

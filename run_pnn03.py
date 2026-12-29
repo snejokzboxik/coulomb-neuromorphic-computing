@@ -7,7 +7,7 @@ steps={'audit':'check03','map':'map_pnn','screen':'screen','confirm':'confirm',
        'probe':'probe protocols stress','search':'search','replicate':'replicate',
        'mechanics':'mechanics','readout':'readout','calibrate':'calibrate',
        'sensitivity':'sensitivity','ablate':'ablate','digits':'digits',
-       'adapt':'adapt','devices':'robust_fit','links':'links','stats':'stats_pnn','plots':'figures'}
+       'adapt':'adapt','devices':'robust_fit','links':'links','fast':'fast_edge','stats':'stats_pnn','plots':'figures'}
 def run():
     if len(sys.argv)<2 or not re.fullmatch('[A-Za-z0-9_-]+',sys.argv[1]):
         raise SystemExit('python run_pnn03.py RUN_ID [all|'+ '|'.join(steps)+']')
