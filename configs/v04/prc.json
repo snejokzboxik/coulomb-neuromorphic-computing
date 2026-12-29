@@ -1,0 +1,45 @@
+{
+  "version": "v0.4",
+  "run_id": "prc04a",
+  "threads": 6,
+  "counts": [1, 2, 4, 8],
+  "steps": 64,
+  "prep": 120,
+  "wash": 120,
+  "train": 900,
+  "valid": 350,
+  "test": 500,
+  "seeds_confirm": 12,
+  "seeds_sweep": 5,
+  "temp_K": 296.0,
+  "sigma_um": 0.5,
+  "ridge_grid": [1e-6, 1e-4, 1e-2, 0.1, 1.0, 10.0, 100.0, 1000.0],
+  "ipc_max_lag": 12,
+  "ipc_max_deg": 3,
+  "ipc_surrogates": 20,
+  "ipc_q": 0.999,
+  "nominal": {
+    "A": 2500.0,
+    "f": 80.0,
+    "dc": 260.0,
+    "dA": 125.0,
+    "dU": 8.0,
+    "df": 2.0,
+    "dDip": 5.0
+  },
+  "bounds": {
+    "A": [500.0, 4000.0],
+    "f": [40.0, 150.0],
+    "dc": [100.0, 300.0]
+  },
+  "encodings": ["am", "cap", "combined", "fm", "dip_cap", "time_code"],
+  "eta_air_Pas": 1.82e-5,
+  "rho_air_kgm3": 1.2,
+  "mfp_m": 1.32e-7,
+  "particle": {
+    "material": "SiO2",
+    "d_um": 40.0,
+    "rho_kgm3": 2200.0,
+    "ne": 80000.0
+  }
+}
