@@ -1,19 +1,21 @@
 # Research roadmap
 
-[Current study](reports/THREE_RU.md) · Use the original five electrodes. Prioritize reservoir readout, field training and reproducible paired-pulse response. Keep large-N extrapolation and Ising networks outside this study.
+## Archived numerical work
 
-The question is how dissipation, electrostatic control and many-body dynamics determine which functions a charged particle ensemble can implement in air. Physical reservoir computing and trainable physical neural networks have equal standing. Spiking and oscillatory networks remain exploratory.
-
-|Milestone|Scope|Status / decision gate|
+|Series|Evidence|Boundary|
 |---|---|---|
-|V0.1 — Pilot study|Tagged simulation archive (`v0.1-pilot-study`)|Archived unchanged; preserves original input and result history|
-|V0.2 — Numerical validation|WP1 + vertical-trap baseline (`v0.2-numerical-study`)|Completed five-electrode collocation field, independent DOP853 checks, causal RC/PNN/2T/SNN surveys, 13 multi-panel figures, clean-run replay and Russian report; open follow-up in #28|
-|V0.3 — Reservoir computing|WP2|Initial benchmarks, controls and reload-transfer results logged in V0.2; replication and supervisor-approved benchmark set remain open (#5–#8, #29)|
-|V0.4 — Nonlinear dynamics and control|WP3–WP5|Initial 2T phase-slip, Oseen retune, PNN gain ablation and Lyapunov probes logged; unsteady gas coupling and held-out coupling disentanglement remain open (#9–#17, #30–#31)|
-|V0.5 — Scaling and robustness|WP6–WP7|Initial runs to N = 512 and 1–20% dispersion tables logged; finite-size, image-force and fluid reassessments remain open (#18–#23, #32)|
-|V0.6 — Experimental validation|WP8, blocked|Approved trap boundaries, verified fields and synchronized trajectories (#24–#26)|
-|V1.0 — Publication-ready research|Evidence review|Independent reproduction, limits, literature and priority assessment (#27)|
+|V0.1|[Pilot](reports/RESULTS_RU.md) and [WP1 replay](reports/REPRODUCTION.md)|Idealized field, sensitive to mismatch|
+|V0.2|[Vertical trap and extensions](reports/V02_RU.md), [corrected subsets](reports/AUDIT_V02_RU.md)|Use matching source versions for old data|
+|Five electrodes|[Three architectures](reports/THREE_RU.md)|One to eight particles, no inferred capacity limit|
+|V0.3|[Trainable physical networks](reports/V03_FINAL_RU.md)|Continuous PNN protocol only|
 
-The V0.2 field model solves five finite cylindrical conductors in the geometry of Rybin et al. (2025) by boundary collocation, with unspecified rod lengths and housing kept as explicit hypotheses. Hardware availability and voltage limits still require experimental review. Scaling covers N = 1, 2, 4, 8, 16, 32, 64, 128, 256 and 512. No monotonic scaling, advantage of internal coupling, Ising mapping or benefit from chaos is assumed.
+## Open scientific gates
 
-[Detailed task register](RESEARCH_TASKS.md) · [V0.2 report (RU)](reports/V02_RU.md) · [Live milestones](https://github.com/snejokzboxik/coulomb-neuromorphic-computing/milestones)
+- **WP1 / WP2** — replicate the audited model independently. Agree on temporal tasks, match readouts and retain failed preparations when testing transfer.
+- **WP3** — separate tuning of gain, operating point and internal couplings. Evaluate calibration across independent devices before claiming portability.
+- **WP4 / WP5** — validate bandwidth, perturbations and recovery. For SNN require reset and propagation controls. ONN and Ising studies remain historical.
+- **WP6 / WP7** — justify loading and tracking before scaling. The 512-particle simulations do not demonstrate physical capacity. Separate frozen and recalibrated performance.
+- **WP8** — blocked until geometry, measured voltages and optical calibration are approved. Compare simulated and measured trajectories before any device claim.
+- **Review** — reconcile independent results and prior work before deciding on a paper.
+
+[Tasks](RESEARCH_TASKS.md) · [Milestones](https://github.com/snejokzboxik/coulomb-neuromorphic-computing/milestones) · [Archives](docs/CONSOLIDATION.md)

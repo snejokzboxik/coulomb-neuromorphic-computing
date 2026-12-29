@@ -19,5 +19,5 @@ ax.set(yticks=range(3), yticklabels=labels, xlabel='Linear memory capacity (lags
 ax.invert_yaxis()
 ax.spines[['top','right']].set_visible(False)
 path = root/'figures/audit_v02/memory.png'
-path.parent.mkdir(exist_ok=True)
+path.parent.mkdir(parents=True, exist_ok=True)
 fig.savefig(path,dpi=200)

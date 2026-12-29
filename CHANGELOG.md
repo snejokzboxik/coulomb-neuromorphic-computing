@@ -1,5 +1,11 @@
 # Change log
 
+## Post-V0.3 consolidation
+
+- Merged audited dynamics and five-electrode studies with historical main extensions. Kept versioned data and tags. Earlier change entries record contemporary claims. Consult the [audit](reports/AUDIT_V02_RU.md) before using old metrics.
+- Indexed [Markdown reports](reports/README.md), preserved distinct WP1 figures and retired duplicate HTML exports.
+- Added archived figure checks and report coverage checks. No new simulation campaign.
+
 ## Unreleased
 
 - Added independent high-order curved 3D FEM electrostatic validation (`experiments/v02/fem_validate.py`, `experiments/v02/fem_plot.py`, `requirements-fem.txt` pinning `ngsolve==6.2.2608`), four comparison tables (`data/v02/fem_*.csv`), figure `14_fem_validation.{png,svg}` and `test_fem_validation` in `tests/test_v02.py`. Verified `0.25–0.74%` mean interior field agreement vs `bem_fine`, `0.062%` equilibrium `z₀` match, identical 2T phase-slip switching (`-1.000`) and consistent `N = 8` RC capacity (`MC₁₀ = 5.64` vs `5.79`, `IPC₂ = 3.26` vs `3.25`).

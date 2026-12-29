@@ -1,5 +1,10 @@
 # Data and provenance
 
+- [v02](v02) preserves original runs and later extensions. See [revision guide](../docs/CONSOLIDATION.md).
+- [audit_v02](audit_v02) takes precedence for [repeated comparisons](../reports/AUDIT_V02_RU.md).
+- [three](three) covers the shared [five-electrode protocol](../reports/THREE_RU.md).
+- [v03](v03) covers [PNN only](../reports/V03_FINAL_RU.md). Keep selection tables separate from held-out scores.
+
 - [pilot/raw](pilot/raw) and [pilot/processed](pilot/processed) contain the tagged arrays and summaries. Historical paths raw/ and data/ in Russian reports map to these two directories. The [data dictionary](../docs/NUMERICAL_VALIDATION.md) documents units, fields and failure treatment. Load NumPy files with allow_pickle=False.
 - [wp1-clean](wp1-clean) records the clean replay, including a separate copy of the only differing table. See [comparison notes](../reports/REPRODUCTION.md).
 - [temporal-example](temporal-example) contains a separate exploratory run. The suffixes 0, 1 and 2 denote training, validation and test. Each stream contains input u, target, states, controls and min/max separation in L. Model files contain predictions, ridge indices and unclipped R². See [protocol](../docs/TEMPORAL.md).

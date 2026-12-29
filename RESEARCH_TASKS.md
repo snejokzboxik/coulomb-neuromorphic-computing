@@ -1,6 +1,17 @@
 # Research tasks
 
-[Five-electrode results](reports/THREE_RU.md) · Next checks include matched noninteracting controls, physical reset for training and joint sensitivity to RF bandwidth and particle mismatch.
+## Evidence and outstanding work
+
+The [archive](reports/README.md) records completed numerical series. Issues track unanswered questions. Historical task descriptions below preserve their original hypotheses.
+
+|Area|Available evidence|Remaining decision|
+|---|---|---|
+|WP1|[Audited comparisons](reports/AUDIT_V02_RU.md)|Independent reproduction and measured fields|
+|WP2|[PRC](reports/PRC.md)|Transfer and matched measurement budgets|
+|WP3|[V0.3 PNN](reports/PNN.md)|Independent coupling control and calibration|
+|WP4–5|[Pulse timing](reports/SNN.md)|Bandwidth, repeatability, propagation (#33)|
+|WP6–7|[Sensitivity](reports/V03_ROBUSTNESS_RU.md)|Feasible loading and device variation|
+|WP8|[Proposed tests](reports/V03_EXPERIMENTAL_RU.md)|Geometry approval and measurements|
 
 The issue tracker records status. Each parent closes after its subtasks. WP8 awaits approval. WP2 benchmarks remain provisional.
 
@@ -648,3 +659,7 @@ Classify preparation overlap separately from later collisions and out-of-map exi
 
 ### Dependencies
 #19 and #20
+
+## [WP5.4 · Distinguish paired-pulse switching from a reusable spiking element](https://github.com/snejokzboxik/coulomb-neuromorphic-computing/issues/33)
+
+Test whether residual motion integrates pulses yet prevents a full reset. Compare labelled positions and velocities for single, short-gap and long-gap trials, repeated stimulation and an unforced neighbour. Publish trajectories, failure masks and uncertainty across devices. Classify recovery and propagation separately, including negative outcomes. Depends on #2, #13, #22 and, for hardware, #25.

@@ -1,5 +1,9 @@
 # Contributing
 
+Branch from current main. Review [version lineage](docs/CONSOLIDATION.md) before comparing numbers. Keep historical branches and tags intact. Use a regular merge and avoid rewriting shared history.
+
+Publish reports in Markdown and link each from both guides and the [index](reports/README.md). Include the question, hypothesis, equations, parameter source, configuration, code, seeds, controls, uncertainty, failure cases, limitations and interpretation. Embed relative PNG or SVG figures and identify the table and script behind each. Keep public files free of credentials, private paths and third-party PDFs. Run `python -m unittest discover -s tests -v` and `python tests/smoke.py` in a clean clone before merging.
+
 Start with a [research task](RESEARCH_TASKS.md). Describe the hypothesis, units, observable, failure criteria and negative controls before the sweep. Link a pull request to the issue. Explicitly mark simulations, theoretical claims and experimental data.
 
 1. Preserve the pilot tag and all archived measurements of simulated quantities. Put new experiments in separate scripts, with a unique run ID under ignored runs/. Commit a small reviewed results directory only when justified.
