@@ -8,6 +8,7 @@
 |V0.2|[Vertical trap and extensions](reports/V02_RU.md), [corrected subsets](reports/AUDIT_V02_RU.md)|Use matching source versions for old data|
 |Five electrodes|[Three architectures](reports/THREE_RU.md)|One to eight particles, no inferred capacity limit|
 |V0.3|[Trainable physical networks](reports/V03_FINAL_RU.md)|Continuous PNN protocol only|
+|V0.4|[Physical reservoir computing](reports/V04_FINAL_RU.md)|Purely numerical; recalibration required across devices|
 
 ## Open scientific gates
 

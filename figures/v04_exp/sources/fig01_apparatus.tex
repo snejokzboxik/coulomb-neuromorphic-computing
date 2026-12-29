@@ -1,0 +1,70 @@
+% Editable TikZ source — Figure 1: Five-electrode vertical trap & conceptual apparatus
+% Compile standalone with: pdflatex fig01_apparatus.tex
+% NOTE: Proposed conceptual design (not built, not construction-ready).
+\documentclass[border=6pt,tikz]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\definecolor{prblue}{HTML}{005A9C}
+\definecolor{prverm}{HTML}{C83E00}
+\definecolor{prteal}{HTML}{007F5F}
+\definecolor{pramber}{HTML}{B86B00}
+\definecolor{prslate}{HTML}{475569}
+
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize, >=Latex, line cap=round, line join=round]
+
+  % --- (a) Side view (x-z plane, 1 unit = 1 mm, scaled 0.35) ---
+  \begin{scope}[scale=0.36]
+    \node[anchor=south west, font=\small\bfseries] at (-6.5,14.8) {(a) Side view ($x$--$z$, to scale)};
+    % Proposed air enclosure
+    \draw[prslate, dotted, thick] (-5.2,-3.9) rectangle (5.2,14.1);
+    % Rear rods E2/E4 (dashed)
+    \draw[gray!70, dashed, fill=gray!8] (-0.35,-3.0) rectangle (0.35,13.0);
+    \node[prslate, align=center, font=\tiny] at (0,13.9) {E2, E4\\(rear, $180^\circ$)};
+    % Side rods E3 (-x) and E1 (+x)
+    \draw[prblue, thick, fill=prblue!12] (-3.80,-3.0) rectangle (-3.10,13.0);
+    \draw[prblue, thick, fill=prblue!12] ( 3.10,-3.0) rectangle ( 3.80,13.0);
+    \node[prblue, font=\tiny\bfseries] at (-3.45,-3.65) {E3 ($-x$)};
+    \node[prblue, font=\tiny\bfseries] at ( 3.45,-3.65) {E1 ($+x$)};
+    % Lower DC end-cap E5 (dia 2.8 mm, z in [-3, 0])
+    \draw[pramber, thick, fill=pramber!18] (-1.4,-3.0) rectangle (1.4,0.0);
+    \node[pramber, font=\tiny\bfseries, align=center] at (0,-1.5) {E5\\$\varnothing 2.8$};
+    % Optical axis
+    \draw[prteal, dash dot, thick] (-5.8,1.74) -- (5.8,1.74);
+    \draw[prteal, fill=prteal!10, thick] (5.6,1.74) ellipse (0.28 and 1.2);
+    \node[prteal, font=\tiny, align=center] at (5.7,3.55) {Lens+\\CMOS};
+    % Crystal center marker (actual coords in data/v04_exp/trap_eq8_coords.csv)
+    \fill[prverm] (0,1.74) circle (0.28);
+    \node[prverm, font=\tiny] at (0,0.65) {$z_0 \approx 1.74$ mm};
+    % Dimensions
+    \draw[<->] (0,8.2) -- (3.1,8.2) node[midway, above, font=\tiny] {$r_0 = 3.1$ mm};
+    \draw[<->] (4.5,-3.0) -- (4.5,13.0) node[midway, right, font=\tiny, align=left] {16 mm\\(assumed)};
+    \draw[->, thick] (-4.7,7.8) -- (-4.7,5.2) node[left, font=\scriptsize] {$\mathbf{g}$};
+  \end{scope}
+
+  % --- (b) Top cross-section (x-y plane at z = 1.74 mm) ---
+  \begin{scope}[xshift=6.0cm, yshift=1.9cm, scale=0.45]
+    \node[anchor=south west, font=\small\bfseries] at (-4.9,4.55) {(b) Cross-section ($x$--$y$, to scale)};
+    \draw[prslate, dotted, thick] (0,0) circle (3.1);
+    \draw[pramber, dashed, thick, fill=pramber!8] (0,0) circle (1.4);
+    \node[pramber, font=\tiny] at (0,-0.95) {E5 ($z\le 0$)};
+    \draw[prblue, thick, fill=prblue!15] ( 3.45,0) circle (0.35);
+    \draw[prblue, thick, fill=prblue!15] (-3.45,0) circle (0.35);
+    \draw[prverm, thick, fill=prverm!15] (0, 3.45) circle (0.35);
+    \draw[prverm, thick, fill=prverm!15] (0,-3.45) circle (0.35);
+    \node[prblue, font=\tiny\bfseries, right] at (3.9,0) {E1 ($0^\circ$)};
+    \node[prblue, font=\tiny\bfseries, left]  at (-3.9,0) {E3 ($0^\circ$)};
+    \node[prverm, font=\tiny\bfseries, above] at (0,3.9) {E2 ($180^\circ$)};
+    \node[prverm, font=\tiny\bfseries, below] at (0,-3.9) {E4 ($180^\circ$)};
+    \draw[prteal, dash dot, thick] (1.3,1.3) -- (3.1,3.1) node[above right, font=\tiny] {Cam A};
+    \draw[prteal, dash dot, thick] (-1.3,1.3) -- (-3.1,3.1) node[above left, font=\tiny] {Cam B (3D)};
+    \fill[prverm] (0,0) circle (0.18);
+  \end{scope}
+
+  % Disclaimer
+  \node[prverm, font=\tiny\itshape, align=center] at (4.5,-1.95)
+    {Proposed conceptual design (not built, not construction-ready). $A$: single-rod peak vs.\ GND (adjacent differential $= 2A$ pk).};
+\end{tikzpicture}
+\end{document}

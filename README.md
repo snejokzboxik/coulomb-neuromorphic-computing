@@ -4,7 +4,7 @@
 
 Which computations can charged microspheres perform in atmospheric air? We study how Coulomb interactions, air drag and electrical control affect memory, trainability and pulse response.
 
-**V0.3 is a completed numerical PNN study.** The three-architecture comparison comes from the earlier five-electrode series. Experimental implementation, general computational advantage and scientific priority remain unestablished.
+**V0.4 completes a comprehensive numerical PRC study; V0.3 completed PNN.** The three-architecture comparison comes from the earlier five-electrode series. Experimental implementation, general computational advantage and scientific priority remain unestablished.
 
 ## Trap and particles
 
@@ -12,7 +12,7 @@ Four vertical rods of diameter 0.7 mm sit 3.45 mm from the axis, leaving 3.1 mm 
 
 ## Results and limits
 
-- [PRC](reports/PRC.md) trains a readout of input history. Eight particles with six observables reached a ten-lag memory score of 2.614 against 5.000 for a digital delay line. Results depend on readout.
+- [PRC](reports/PRC.md) ([V0.4 study](reports/V04_FINAL_RU.md)): at `N = 8` (`AM+Cap`, 296 K, 0.5 µm), tracked coordinates reach `MC_lin = 3.623`, truncated `IPC_nl = 0.408`, `NARMA10 = 0.745`, and `MG-1 = 0.095`; exact tangent linearization isolates the memory–nonlinearity trade-off (`IPC_nl: 0.206 vs 0.018` at `D = 6`, Holm `p = 0.0112`), and optimum sits in the damped regular regime (`λ_cond = -0.0105/cyc`). Earlier six-observable comparison reached `2.614` vs `5.000` for a delay line.
 - [PNN](reports/PNN.md) adjusts physical drive parameters. Across 1, 2, 4 and 8 particles and seven tasks, joint tuning beat gain tuning in 7 of 28 comparisons and lost in 3. The remaining 18 differences were inconclusive after Holm correction.
 - [SNN](reports/SNN.md) probes pulse integration. All three controls passed for 20/20 identical pairs and 1/20 at 1% charge dispersion. Repeatable reset and propagation remain unresolved.
 
@@ -20,7 +20,8 @@ Four vertical rods of diameter 0.7 mm sit 3.45 mm from the axis, leaving 3.1 mm 
 
 ## Reports
 
-- V0.3 · [Synthesis](reports/V03_FINAL_RU.md) · [Audit](reports/V03_AUDIT_RU.md) · [Dynamics](reports/V03_DYNAMICS_RU.md) · [Training](reports/V03_PNN_RU.md) · [Robustness](reports/V03_ROBUSTNESS_RU.md) · [Lab proposal](reports/V03_EXPERIMENTAL_RU.md)
+- V0.4 (PRC) · [Synthesis](reports/V04_FINAL_RU.md) · [Literature](reports/V04_LITERATURE_RU.md) · [Audit](reports/V04_AUDIT_RU.md) · [Memory & IPC](reports/V04_MEMORY_RU.md) · [Benchmarks](reports/V04_BENCHMARKS_RU.md) · [Dynamics](reports/V04_DYNAMICS_RU.md) · [Robustness](reports/V04_ROBUSTNESS_RU.md) · [Lab protocol](reports/V04_EXPERIMENTAL_RU.md) · [Experimental schematics](reports/V04_EXP_DIAGRAMS_RU.md)
+- V0.3 (PNN) · [Synthesis](reports/V03_FINAL_RU.md) · [Audit](reports/V03_AUDIT_RU.md) · [Dynamics](reports/V03_DYNAMICS_RU.md) · [Training](reports/V03_PNN_RU.md) · [Robustness](reports/V03_ROBUSTNESS_RU.md) · [Lab proposal](reports/V03_EXPERIMENTAL_RU.md)
 - V0.2 · [Historical report](reports/V02_RU.md) · [Corrected comparisons](reports/AUDIT_V02_RU.md) · [Three methods](reports/THREE_RU.md)
 - V0.1 · [Pilot](reports/RESULTS_RU.md) · [WP1 replay](reports/REPRODUCTION.md) · [Feasibility](reports/FEASIBILITY_REPORT.md) · [Editorial note](reports/LETTER_OUTLINE.md)
 
@@ -47,6 +48,7 @@ The smoke test rebuilds figures in a temporary copy. Full runs below are expensi
 python run.py pilot_copy
 python run_v02.py baseline_copy all
 python run_pnn03.py pnn_copy all
+python run_prc04.py prc_copy all
 ~~~
 
 [src](src) · [experiments](experiments) · [benchmarks](benchmarks) · [notebooks](notebooks) · [configs](configs) · [data](data/README.md) · [figures](figures) · [tests](tests) · [docs](docs) · [literature](literature) · [reports](reports/README.md)

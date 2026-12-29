@@ -1,0 +1,127 @@
+% Editable Circuitikz source — Figure 2: Six V0.4 control-mode electrical schematics
+% Compile standalone with: pdflatex fig02_circuits.tex
+% NOTE: Proposed conceptual schematics — NOT construction-ready.
+%       HV isolation, protection, discharge and laboratory approval are required.
+\documentclass[border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage[siunitx,american]{circuitikz}
+
+\definecolor{prblue}{HTML}{005A9C}
+\definecolor{prverm}{HTML}{C83E00}
+\definecolor{prteal}{HTML}{007F5F}
+\definecolor{pramber}{HTML}{B86B00}
+
+\begin{document}
+\begin{circuitikz}[font=\scriptsize, >=Latex, thick]
+
+  % Shared helper style for functional blocks
+  \tikzset{
+    fbox/.style={draw, rounded corners=2pt, minimum width=1.15cm, minimum height=0.58cm, align=center, fill=white},
+    epin/.style={circle, draw, minimum size=4pt, inner sep=0pt, fill=white}
+  }
+
+  % --- (a) AM ---
+  \begin{scope}[shift={(0,5.2)}]
+    \draw[gray!50] (-0.3,-0.4) rectangle (6.8,3.6);
+    \node[anchor=north west, font=\footnotesize\bfseries] at (-0.2,3.52) {(a) AM};
+    \node[fbox, prblue] (u) at (0.55,2.45) {$u_k(t)$};
+    \node[fbox, prblue] (g) at (1.95,2.45) {$A_0+\Delta A\,u$};
+    \node[draw, circle, inner sep=1pt] (m) at (3.25,2.45) {$\times$};
+    \draw[prblue] (3.25,1.25) to[sV, l=$\cos\omega_0 t$] (3.25,2.22);
+    \node[amp, scale=0.65, prblue] (ap) at (4.55,2.45) {};
+    \node[prblue, font=\tiny\bfseries] at (4.42,2.45) {+HV};
+    \node[amp, scale=0.65, prverm] (am) at (4.55,1.35) {};
+    \node[prverm, font=\tiny\bfseries] at (4.42,1.35) {$-$HV};
+    \draw[prblue] (u) -- (g) -- (m) -- (ap.in);
+    \draw[prverm] (3.68,2.45) node[circ]{} |- (am.in);
+    \draw[prblue, very thick] (ap.out) -- (5.55,2.45) node[circ]{} |- (6.15,2.85) node[epin, prblue, label=right:{E1 ($0^\circ$)}]{};
+    \draw[prblue, very thick] (5.55,2.45) |- (6.15,2.25) node[epin, prblue, label=right:{E3 ($0^\circ$)}]{};
+    \draw[prverm, very thick] (am.out) -- (5.55,1.35) node[circ]{} |- (6.15,1.65) node[epin, prverm, label=right:{E2 ($180^\circ$)}]{};
+    \draw[prverm, very thick] (5.55,1.35) |- (6.15,1.05) node[epin, prverm, label=right:{E4 ($180^\circ$)}]{};
+    \node[fbox, pramber] (dc) at (2.8,0.35) {$U_{dc0}$};
+    \node[amp, scale=0.55, pramber] (adc) at (4.55,0.35) {};
+    \draw[pramber] (dc) -- (adc.in);
+    \draw[pramber, very thick] (adc.out) -- (6.15,0.35) node[epin, pramber, label=right:{E5 (DC)}]{};
+    \draw (0.15,0.35) node[ground]{};
+  \end{scope}
+
+  % --- (b) DC (Cap) ---
+  \begin{scope}[shift={(7.3,5.2)}]
+    \draw[gray!50] (-0.3,-0.4) rectangle (6.8,3.6);
+    \node[anchor=north west, font=\footnotesize\bfseries] at (-0.2,3.52) {(b) DC (end-cap)};
+    \draw[prblue] (1.35,1.9) to[sV, l=$A_0\cos\omega_0 t$] (3.35,1.9);
+    \node[amp, scale=0.65, prblue] (ap) at (4.55,2.45) {};
+    \node[amp, scale=0.65, prverm] (am) at (4.55,1.35) {};
+    \draw[prblue] (3.35,1.9) node[circ]{} |- (ap.in);
+    \draw[prverm] (3.35,1.9) |- (am.in);
+    \draw[prblue, very thick] (ap.out) -- (5.55,2.45) node[circ]{} |- (6.15,2.85) node[epin, prblue, label=right:{E1 ($0^\circ$)}]{};
+    \draw[prblue, very thick] (5.55,2.45) |- (6.15,2.25) node[epin, prblue, label=right:{E3 ($0^\circ$)}]{};
+    \draw[prverm, very thick] (am.out) -- (5.55,1.35) node[circ]{} |- (6.15,1.65) node[epin, prverm, label=right:{E2 ($180^\circ$)}]{};
+    \draw[prverm, very thick] (5.55,1.35) |- (6.15,1.05) node[epin, prverm, label=right:{E4 ($180^\circ$)}]{};
+    \node[fbox, pramber] (u) at (0.8,0.35) {$u_k(t)$};
+    \node[fbox, pramber] (dc) at (2.8,0.35) {$U_{dc0}+\Delta U u$};
+    \node[amp, scale=0.55, pramber] (adc) at (4.55,0.35) {};
+    \draw[pramber] (u) -- (dc) -- (adc.in);
+    \draw[pramber, very thick] (adc.out) -- (6.15,0.35) node[epin, pramber, label=right:{E5 (DC)}]{};
+  \end{scope}
+
+  % --- (e) Dipole + DC (INDEPENDENT E1, E3 — NOT SHORTED!) ---
+  \begin{scope}[shift={(0,0.4)}]
+    \draw[gray!50] (-0.3,-0.4) rectangle (6.8,3.9);
+    \node[anchor=north west, font=\footnotesize\bfseries] at (-0.2,3.82) {(e) Dipole + DC (independent E1, E3)};
+    \node[fbox] (u) at (0.55,1.6) {$u_k(t)$};
+    \node[draw, circle, inner sep=1pt, prblue] (s1) at (3.25,2.85) {$\Sigma$};
+    \node[draw, circle, inner sep=1pt, prblue] (s3) at (3.25,2.15) {$\Sigma$};
+    \node[font=\tiny] at (3.00,3.02) {$+$}; \node[font=\tiny] at (3.42,2.56) {$+$};
+    \node[font=\tiny] at (3.00,2.32) {$+$}; \node[font=\tiny] at (3.42,1.86) {$-$};
+    \draw[prblue] (1.3,2.5) to[sV, l=$A_0\cos\omega_0 t$] (2.45,2.5);
+    \draw[prblue] (2.45,2.5) node[circ]{} |- (s1.west);
+    \draw[prblue] (2.45,2.5) |- (s3.west);
+    \draw[prverm] (2.45,2.5) |- (3.95,1.25);
+    \draw[prblue] (u) |- (1.85,1.95) node[above, font=\tiny]{$\Delta U_d u$} -- (2.9,1.95) node[circ]{} -| (s3.south);
+    \draw[prblue] (2.9,1.95) |- (s1.north);
+    \node[amp, scale=0.60, prblue] (a1) at (4.55,2.85) {};
+    \node[amp, scale=0.60, prblue] (a3) at (4.55,2.15) {};
+    \node[amp, scale=0.60, prverm] (a24) at (4.55,1.25) {};
+    \node[prblue, font=\tiny\bfseries] at (4.42,2.85) {HV1};
+    \node[prblue, font=\tiny\bfseries] at (4.42,2.15) {HV3};
+    \draw[prblue] (s1) -- (a1.in);
+    \draw[prblue] (s3) -- (a3.in);
+    \draw[prblue, very thick] (a1.out) -- (6.15,2.85) node[epin, prblue, label=right:{E1 ($\neq$E3)}]{};
+    \draw[prblue, very thick] (a3.out) -- (6.15,2.15) node[epin, prblue, label=right:{E3 ($\neq$E1)}]{};
+    \draw[prverm, very thick] (a24.out) -- (5.55,1.25) node[circ]{} |- (6.15,1.55) node[epin, prverm, label=right:{E2 ($180^\circ$)}]{};
+    \draw[prverm, very thick] (5.55,1.25) |- (6.15,0.95) node[epin, prverm, label=right:{E4 ($180^\circ$)}]{};
+    \node[fbox, pramber] (dc) at (2.8,0.35) {$U_{dc0}+\Delta U u$};
+    \node[amp, scale=0.55, pramber] (adc) at (4.55,0.35) {};
+    \draw[pramber] (u) |- (dc) -- (adc.in);
+    \draw[pramber, very thick] (adc.out) -- (6.15,0.35) node[epin, pramber, label=right:{E5 (DC)}]{};
+  \end{scope}
+
+  % --- (f) Time Coding ---
+  \begin{scope}[shift={(7.3,0.4)}]
+    \draw[gray!50] (-0.3,-0.4) rectangle (6.8,3.9);
+    \node[anchor=north west, font=\footnotesize\bfseries] at (-0.2,3.82) {(f) Time Coding (4 virtual slots, 320 Hz)};
+    \node[fbox] (u) at (0.55,2.85) {$u_k$};
+    \node[fbox, prteal] (mj) at (0.55,1.95) {$m_j$\\(320 Hz)};
+    \node[draw, circle, inner sep=1pt] (mul) at (1.85,2.40) {$\times$};
+    \draw (u) -| (mul.north);
+    \draw[prteal] (mj) -| (mul.south);
+    \node[fbox, prblue] (am) at (3.25,2.40) {AM+DC\\($u_{\mathrm{eff}}$)};
+    \draw (mul) -- (am);
+    \node[amp, scale=0.60, prblue] (ap) at (4.65,2.65) {};
+    \node[amp, scale=0.60, prverm] (a24) at (4.65,1.55) {};
+    \node[amp, scale=0.55, pramber] (adc) at (4.65,0.35) {};
+    \draw[prblue] (am.east) |- (ap.in);
+    \draw[prverm] (am.east) |- (a24.in);
+    \draw[pramber] (am.south) |- (adc.in);
+    \draw[prblue, very thick] (ap.out) -- (5.55,2.65) node[circ]{} |- (6.15,2.95) node[epin, prblue, label=right:{E1 ($0^\circ$)}]{};
+    \draw[prblue, very thick] (5.55,2.65) |- (6.15,2.35) node[epin, prblue, label=right:{E3 ($0^\circ$)}]{};
+    \draw[prverm, very thick] (a24.out) -- (5.55,1.55) node[circ]{} |- (6.15,1.80) node[epin, prverm, label=right:{E2 ($180^\circ$)}]{};
+    \draw[prverm, very thick] (5.55,1.55) |- (6.15,1.25) node[epin, prverm, label=right:{E4 ($180^\circ$)}]{};
+    \draw[pramber, very thick] (adc.out) -- (6.15,0.35) node[epin, pramber, label=right:{E5 (DC)}]{};
+    \draw[prteal, dashed, ->] (mj.south) -- (0.55,0.85) node[below, font=\tiny]{320 Hz strobe};
+  \end{scope}
+
+\end{circuitikz}
+\end{document}
