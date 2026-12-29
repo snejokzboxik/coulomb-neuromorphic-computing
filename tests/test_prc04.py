@@ -104,3 +104,17 @@ class PRC04Checks(unittest.TestCase):
             "robustness_sweep", "robustness_fps", "stats_summary",
         ):
             self.assertGreater(len(_read(name)), 0, name)
+
+    def test_v04_exp_diagrams(self):
+        exp_data = ROOT / "data/v04_exp"
+        exp_fig = ROOT / "figures/v04_exp"
+        for fn in ("trap_eq8_coords.csv", "waveforms_v04_sample.csv", "timecode_slots.csv", "figure_manifest.csv"):
+            self.assertTrue((exp_data / fn).exists(), fn)
+            self.assertGreater((exp_data / fn).stat().st_size, 50, fn)
+        for base in ("fig01_apparatus", "fig02_six_control_circuits", "fig03_waveforms", "fig04_universal_architecture"):
+            for ext in ("pdf", "svg", "png"):
+                p = exp_fig / f"{base}.{ext}"
+                self.assertTrue(p.exists(), p.name)
+                self.assertGreater(p.stat().st_size, 1000, p.name)
+        for tex in ("fig01_apparatus.tex", "fig02_circuits.tex", "fig03_waveforms.tex", "fig04_universal_arch.tex"):
+            self.assertTrue((exp_fig / "sources" / tex).exists(), tex)

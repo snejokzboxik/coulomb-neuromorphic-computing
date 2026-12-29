@@ -1,0 +1,33 @@
+% Editable TikZ/pgfplots template — Figure 3: V0.4 waveforms & Time Coding zoom
+% Reads data/v04_exp/waveforms_v04_sample.csv and timecode_slots.csv directly.
+% Compile from figures/v04_exp/sources with: pdflatex fig03_waveforms.tex
+\documentclass[border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{prblue}{HTML}{005A9C}
+\definecolor{prverm}{HTML}{C83E00}
+\definecolor{prteal}{HTML}{007F5F}
+\definecolor{pramber}{HTML}{B86B00}
+
+\begin{document}
+\begin{tikzpicture}[font=\scriptsize]
+  \begin{axis}[
+    width=12cm, height=3.8cm,
+    xlabel={Time $t$ (ms)},
+    ylabel={$\Delta A(t)$ (V)},
+    title={Time Coding RF envelope (4 slots/symbol, $f_0=80$ Hz, gain$=1.0$)},
+    xmin=0, xmax=37.5, ymin=-135, ymax=135,
+    grid=none, axis lines=left,
+    legend style={font=\tiny, draw=none, at={(0.98,0.98)}, anchor=north east}
+  ]
+    \addplot[prblue, thick, const plot] table[x=t_ms, y expr=\thisrow{A_tc}-2500, col sep=comma]
+      {../../../data/v04_exp/waveforms_v04_sample.csv};
+    \addlegendentry{$\Delta A = 125\,u_k m_j$ (V)}
+    \addplot[pramber, dashed, thick] table[x=t_ms, y expr=(\thisrow{U5_tc_lpf}-260)*125/8, col sep=comma]
+      {../../../data/v04_exp/waveforms_v04_sample.csv};
+    \addlegendentry{$\Delta U_5$ ($\tau=0.5$ ms, scaled)}
+  \end{axis}
+\end{tikzpicture}
+\end{document}

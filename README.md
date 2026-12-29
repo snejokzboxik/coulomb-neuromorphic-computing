@@ -20,7 +20,7 @@ Four vertical rods of diameter 0.7 mm sit 3.45 mm from the axis, leaving 3.1 mm 
 
 ## Reports
 
-- V0.4 (PRC) · [Synthesis](reports/V04_FINAL_RU.md) · [Literature](reports/V04_LITERATURE_RU.md) · [Audit](reports/V04_AUDIT_RU.md) · [Memory & IPC](reports/V04_MEMORY_RU.md) · [Benchmarks](reports/V04_BENCHMARKS_RU.md) · [Dynamics](reports/V04_DYNAMICS_RU.md) · [Robustness](reports/V04_ROBUSTNESS_RU.md) · [Lab protocol](reports/V04_EXPERIMENTAL_RU.md)
+- V0.4 (PRC) · [Synthesis](reports/V04_FINAL_RU.md) · [Literature](reports/V04_LITERATURE_RU.md) · [Audit](reports/V04_AUDIT_RU.md) · [Memory & IPC](reports/V04_MEMORY_RU.md) · [Benchmarks](reports/V04_BENCHMARKS_RU.md) · [Dynamics](reports/V04_DYNAMICS_RU.md) · [Robustness](reports/V04_ROBUSTNESS_RU.md) · [Lab protocol](reports/V04_EXPERIMENTAL_RU.md) · [Experimental schematics](reports/V04_EXP_DIAGRAMS_RU.md)
 - V0.3 (PNN) · [Synthesis](reports/V03_FINAL_RU.md) · [Audit](reports/V03_AUDIT_RU.md) · [Dynamics](reports/V03_DYNAMICS_RU.md) · [Training](reports/V03_PNN_RU.md) · [Robustness](reports/V03_ROBUSTNESS_RU.md) · [Lab proposal](reports/V03_EXPERIMENTAL_RU.md)
 - V0.2 · [Historical report](reports/V02_RU.md) · [Corrected comparisons](reports/AUDIT_V02_RU.md) · [Three methods](reports/THREE_RU.md)
 - V0.1 · [Pilot](reports/RESULTS_RU.md) · [WP1 replay](reports/REPRODUCTION.md) · [Feasibility](reports/FEASIBILITY_REPORT.md) · [Editorial note](reports/LETTER_OUTLINE.md)

@@ -1,0 +1,59 @@
+% Editable Circuitikz/TikZ source — Figure 4: Universal 4-channel programmable architecture
+% Compile standalone with: pdflatex fig04_universal_arch.tex
+% NOTE: Proposed conceptual design (not built, not construction-ready).
+\documentclass[border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage[siunitx,american]{circuitikz}
+
+\definecolor{prblue}{HTML}{005A9C}
+\definecolor{prverm}{HTML}{C83E00}
+\definecolor{prteal}{HTML}{007F5F}
+\definecolor{pramber}{HTML}{B86B00}
+
+\begin{document}
+\begin{circuitikz}[font=\scriptsize, >=Latex, thick]
+  \tikzset{blk/.style={draw, rounded corners=2pt, align=center, fill=white}}
+  % Domains
+  \draw[prblue, fill=prblue!4, rounded corners=4pt] (0,0) rectangle (3.5,4.6);
+  \node[prblue, font=\tiny\bfseries] at (1.75,4.35) {Digital control (low-V)};
+  \draw[prverm, dashed, fill=prverm!4, rounded corners=4pt] (4.0,0) rectangle (8.1,4.6);
+  \node[prverm, font=\tiny\bfseries] at (6.05,4.35) {Proposed HV stage \& safety};
+  \draw[prteal, fill=prteal!4, rounded corners=4pt] (10.8,0) rectangle (13.6,4.6);
+  \node[prteal, font=\tiny\bfseries] at (12.2,4.35) {Optical readout \& ML};
+
+  % PC/FPGA
+  \node[blk, minimum width=1.6cm, minimum height=2.8cm] (pc) at (1.05,2.2) {PC / FPGA\\Mode Selector\\(all 6 modes,\\no rewiring)};
+  % DACs
+  \foreach \y/\lbl/\col in {3.5/DAC1/prblue, 2.65/DAC2/prblue, 1.8/DAC3/prverm, 0.95/DAC4/pramber} {
+    \node[blk, \col, minimum width=0.9cm, minimum height=0.5cm] at (2.8,\y) {\lbl};
+    \draw[\col] (3.25,\y) -- (4.55,\y);
+  }
+  % HV Amps
+  \node[amp, scale=0.65, prblue] (h1) at (4.95,3.5) {}; \node[prblue, font=\tiny\bfseries] at (4.82,3.5) {A1};
+  \node[amp, scale=0.65, prblue] (h3) at (4.95,2.65) {}; \node[prblue, font=\tiny\bfseries] at (4.82,2.65) {A3};
+  \node[amp, scale=0.65, prverm] (h24) at (4.95,1.8) {}; \node[prverm, font=\tiny\bfseries] at (4.82,1.8) {A24};
+  \node[amp, scale=0.65, pramber] (h5) at (4.95,0.95) {}; \node[pramber, font=\tiny\bfseries] at (4.82,0.95) {A5};
+
+  % Monitor / interlock
+  \node[blk, prverm, minimum width=1.45cm, minimum height=3.1cm, font=\tiny] (mon) at (7.05,2.22) {1000:1 HV\\Probes \&\\Interlock\\(proposed)};
+  \draw[prblue, very thick] (h1.out) -- (6.32,3.5);
+  \draw[prblue, very thick] (h3.out) -- (6.32,2.65);
+  \draw[prverm, very thick] (h24.out) -- (6.32,1.8);
+  \draw[pramber, very thick] (h5.out) -- (6.32,0.95);
+
+  % Trap
+  \node[blk, minimum width=1.65cm, minimum height=3.1cm] (trap) at (9.45,2.22) {Unchanged\\5-Electrode\\Trap\\E1--E4, E5\\8 $\mathrm{SiO_2}$, 1 atm};
+  \draw[prblue, very thick] (7.78,3.5) -- (8.62,3.5) node[left, pos=0.6, above, font=\tiny]{E1};
+  \draw[prblue, very thick] (7.78,2.65) -- (8.62,2.65) node[left, pos=0.6, below, font=\tiny]{E3};
+  \draw[prverm, very thick] (7.78,1.8) -- (8.62,1.8) node[left, pos=0.6, above, font=\tiny]{E2,E4};
+  \draw[pramber, very thick] (7.78,0.95) -- (8.62,0.95) node[left, pos=0.6, below, font=\tiny]{E5};
+
+  % Optical & ML
+  \draw[prteal, dash dot, very thick] (10.28,2.7) -- (11.2,2.7);
+  \node[blk, prteal, minimum width=1.8cm, minimum height=1.1cm] (cam) at (12.2,2.7) {CMOS Camera\\80 / 320 fps};
+  \node[blk, minimum width=1.8cm, minimum height=1.0cm] (ml) at (12.2,1.2) {3D Track / PCA\\Ridge Recal.};
+  \draw[->] (cam) -- (ml);
+  \draw[prteal, dashed, ->] (pc.north) -- ++(0,1.25) -| (cam.north) node[pos=0.25, above, font=\tiny]{Master clock / strobe trigger};
+\end{circuitikz}
+\end{document}

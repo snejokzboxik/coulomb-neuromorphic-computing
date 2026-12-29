@@ -20,7 +20,7 @@
 
 ## Отчёты
 
-- V0.4 (PRC) · [Итог](reports/V04_FINAL_RU.md) · [Литература](reports/V04_LITERATURE_RU.md) · [Аудит](reports/V04_AUDIT_RU.md) · [Память и IPC](reports/V04_MEMORY_RU.md) · [Бенчмарки](reports/V04_BENCHMARKS_RU.md) · [Динамика](reports/V04_DYNAMICS_RU.md) · [Робастность](reports/V04_ROBUSTNESS_RU.md) · [Протокол](reports/V04_EXPERIMENTAL_RU.md)
+- V0.4 (PRC) · [Итог](reports/V04_FINAL_RU.md) · [Литература](reports/V04_LITERATURE_RU.md) · [Аудит](reports/V04_AUDIT_RU.md) · [Память и IPC](reports/V04_MEMORY_RU.md) · [Бенчмарки](reports/V04_BENCHMARKS_RU.md) · [Динамика](reports/V04_DYNAMICS_RU.md) · [Робастность](reports/V04_ROBUSTNESS_RU.md) · [Протокол](reports/V04_EXPERIMENTAL_RU.md) · [Схемы установки](reports/V04_EXP_DIAGRAMS_RU.md)
 - V0.3 (PNN) · [Итог](reports/V03_FINAL_RU.md) · [Аудит](reports/V03_AUDIT_RU.md) · [Динамика](reports/V03_DYNAMICS_RU.md) · [Обучение](reports/V03_PNN_RU.md) · [Робастность](reports/V03_ROBUSTNESS_RU.md) · [Лабораторная проверка](reports/V03_EXPERIMENTAL_RU.md)
 - V0.2 · [Исторический отчёт](reports/V02_RU.md) · [Исправленные сравнения](reports/AUDIT_V02_RU.md) · [Три метода](reports/THREE_RU.md)
 - V0.1 · [Пилот](reports/RESULTS_RU.md) · [Повтор WP1](reports/REPRODUCTION.md) · [Осуществимость](reports/FEASIBILITY_REPORT.md) · [Редакционная заметка](reports/LETTER_OUTLINE.md)
