@@ -1,5 +1,15 @@
 # Research tasks
 
+## Follow-up after the [independent audit](reports/INDEPENDENT_AUDIT_RU.md)
+
+|Owner to confirm|Open question|Acceptance evidence|
+|---|---|---|
+|Mark, WP2|Does the four-slot mask help on unseen loads at equal cost?|Fix one endpoint and camera budget before recording. Pair masked and unmasked streams. Retain device failures and an input-only control.|
+|Experimental group, WP1 / WP8|Can the two arms and cap reproduce the command?|Measured transfer, differential phase, exposure delay, 3D calibration and approved operating envelope.|
+|WP3|Does physical retuning transfer beyond symmetric features?|Compare raw coordinates, absolute separation and shape on held-out devices. Include dispersion and readout-only retraining.|
+|WP5 / WP7|Can a second stimulus propagate after recovery?|Separate within-packet gap from refractory probe, track labelled velocities and require a control with no stimulus at the receiving cell.|
+|WP5|Are irregular records sustained?|Independent directions, longer common-drive windows, contact detection and full-state periodicity. Record unresolved regimes as such.|
+
 ## Evidence and outstanding work
 
 The [archive](reports/README.md) records completed numerical series. Issues track unanswered questions. Historical task descriptions below preserve their original hypotheses.

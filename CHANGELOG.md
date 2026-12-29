@@ -1,5 +1,9 @@
 # Change log
 
+## Independent audit of PR #34
+
+Updated forecast normalization, input derivatives, viscosity scaling, IPC screening and device seeds. Added controlled replay, matched slot tests and long-window diagnostics. Historical outputs remain separate. The [atlas](reports/FIGURES_REDESIGN_RU.md) supersedes the original diagrams.
+
 ## V0.4 — Comprehensive Physical Reservoir Computing study (`v04-reservoir-computing`)
 
 - Added isolated, reproducible PRC pipeline (`configs/v04/prc.json`, `run_prc04.py`, `experiments/v04/*.py`) reusing `src/v02/motion.py` without modifying historical archives.

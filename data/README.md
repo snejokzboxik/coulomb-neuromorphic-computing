@@ -1,5 +1,7 @@
 # Data and provenance
 
+The [review archive](review) supersedes affected [V0.4 tables](v04). See [measurement definitions](../reports/BENCHMARK_AUDIT_RU.md). The original platform timing table has been withdrawn from quantitative use. See [timing and control assumptions](../reports/EXPERIMENTAL_FEASIBILITY_RU.md).
+
 - [v02](v02) preserves original runs and later extensions. See [revision guide](../docs/CONSOLIDATION.md).
 - [audit_v02](audit_v02) takes precedence for [repeated comparisons](../reports/AUDIT_V02_RU.md).
 - [three](three) covers the shared [five-electrode protocol](../reports/THREE_RU.md).
