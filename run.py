@@ -31,7 +31,7 @@ def main():
     for stage, log in [('bench','training'),('scale','geometry'),('validate','check'),
                        ('dynamic','dynamic'),('switch','switchcheck'),('extra','extra'),
                        ('transfer','transfer'),('controls','controls'),('refine','refine'),
-                       ('audit','audit'),('figures','plot'),('render','render')]:
+                       ('audit','audit'),('figures','plot')]:
         script=next(p for p in scripts if p.stem==stage)
         print(stage,flush=True)
         with (out/'data'/f'{log}.txt').open('w',encoding='utf8') as fp:

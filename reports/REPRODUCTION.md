@@ -12,3 +12,47 @@ The [comparison](../data/wp1-clean/comparison.json) found zero changes in all 45
 The split audit reconstructs training, validation and test inputs from distinct seeds and checks for identical feature rows. The four logical inputs recur with independent noise. The pilot's random-setting and sensitivity controls reuse test examples and do not constitute independent confirmatory trials. Physical limits of actual electrodes, calibration uncertainty and a complete leakage review remain open in WP1. The pilot uses the legacy scikit-learn C parameter and emits a deprecation warning with the pinned release.
 
 The primary source hashes at launch, configuration, Python version and installed distribution versions are under [data/wp1-clean](../data/wp1-clean). Repeated identical raw arrays are omitted. The separate temporal example and later tests are outside the pilot hash manifest.
+
+## Regenerated WP1 figures
+
+The [pilot report](RESULTS_RU.md) contains the full shared text and three tables. The local HTML copy for this replay used that text with regenerated figures. The panels below preserve that rendering. Compare their underlying data using the checks above. The source is [figures.py](../experiments/figures.py).
+
+### Схема элемента и предлагаемой установки
+
+![Схема элемента и предлагаемой установки](../reports/../figures/01_device.svg)
+
+### Матрица полных жёсткостей для входа (1,−1), до и после обучения XOR
+
+![Матрица полных жёсткостей для входа (1,−1), до и после обучения XOR](../figures/wp1-clean/04_K.svg)
+
+### Слева равновесная передаточная функция XOR, справа ход оптимизации
+
+![Слева равновесная передаточная функция XOR, справа ход оптимизации](../figures/wp1-clean/06_learning.svg)
+
+### Контрольные модели для двух успешных задач
+
+![Контрольные модели для двух успешных задач](../figures/wp1-clean/07_controls.svg)
+
+### Чувствительность к диаметру, заряду и RF
+
+![Чувствительность к диаметру, заряду и RF](../figures/wp1-clean/08_noise.svg)
+
+### Шесть частиц в четырёх потенциалах. Цвет обозначает y в пределах ±0,45 мм
+
+![Шесть частиц в четырёх потенциалах. Цвет обозначает y в пределах ±0,45 мм](../figures/wp1-clean/02_shapes.svg)
+
+### Слева устойчивые синие и неустойчивые красные точки одиночной сферы при разных DC, справа переход цепочки
+
+![Слева устойчивые синие и неустойчивые красные точки одиночной сферы при разных DC, справа переход цепочки](../figures/wp1-clean/03_regimes.svg)
+
+### Сингулярный спектр парных блоков и насыщение ранга
+
+![Сингулярный спектр парных блоков и насыщение ранга](../figures/wp1-clean/05_rank.svg)
+
+### Перенос настроек и размер кластера
+
+![Перенос настроек и размер кластера](../figures/wp1-clean/09_size.svg)
+
+### Остаточный изгиб тройки после импульсов и вынужденные движения пары
+
+![Остаточный изгиб тройки после импульсов и вынужденные движения пары](../figures/wp1-clean/10_modes.svg)
