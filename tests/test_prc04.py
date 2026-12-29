@@ -48,7 +48,7 @@ class PRC04Checks(unittest.TestCase):
                 self.assertEqual(int(stb[0]), 0)
                 mult = 4 if enc == "time_code" else 1
                 cut = (12 + 24) * mult * (32 // mult if tau > 0 else 1)
-                np.testing.assert_array_equal(ya[: cut - 1], yb[: cut - 1])
+                np.testing.assert_array_equal(ya[: cut], yb[: cut])
 
     def test_no_test_leakage_ridge_and_pca(self):
         rng = np.random.default_rng(23)
@@ -65,7 +65,7 @@ class PRC04Checks(unittest.TestCase):
         rng = np.random.default_rng(31)
         Xr = [rng.normal(size=(400, 12)), rng.normal(size=(200, 12)), rng.normal(size=(300, 12))]
         ur = [rng.uniform(-1.0, 1.0, 400 + 80), rng.uniform(-1.0, 1.0, 200 + 80), rng.uniform(-1.0, 1.0, 300 + 80)]
-        res = compute_ipc(Xr, ur, wash=80, max_lag=10, n_surr=15, q=0.999, seed=111)
+        res = compute_ipc(Xr, ur, wash=80, max_lag=10, n_surr=199, q=0.95, seed=111)
         self.assertLessEqual(res["IPC_tot_corr"], res["IPC_tot_raw"] + 1e-12)
         self.assertLess(res["IPC_tot_corr"], 0.25)
 

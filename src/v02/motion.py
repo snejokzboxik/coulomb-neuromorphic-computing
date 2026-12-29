@@ -28,7 +28,7 @@ def initial(n,z,seed=13):
 def drive(n,A=2300.,f=80.,dc=260.):
     return np.tile(np.array([A,f,dc,0.,0.,0.,0.],float),(n,1))
 @njit(cache=True,nogil=True)
-def evolve(G,P,X,S,ref,steps=64,drag=1,flow=0.,coupling=1.,temp=0.,seed=0,phase=0.,samples=1):
+def evolve(G,P,X,S,ref,steps=64,drag=1,flow=0.,coupling=1.,temp=0.,seed=0,phase=0.,samples=1,viscosity=1.82e-5):
     if steps<=0 or samples<=0 or steps%samples or ref<=0:
         raise ValueError("positive ref and integer sampling stride required")
     if len(S)==0 or S.shape[1]!=7 or len(P)==0 or P.shape[1]!=4 or X.shape!=(len(P),6):
@@ -83,7 +83,7 @@ def evolve(G,P,X,S,ref,steps=64,drag=1,flow=0.,coupling=1.,temp=0.,seed=0,phase=
             r=0.
             for b in range(3):r+=(x[i,b+3]-(flow if b==0 else 0))**2
             speed=sqrt(r)*.001;peak=max(peak,speed)
-            Re=1.2*speed*P[i,2]/1.82e-5
+            Re=1.2*speed*P[i,2]/viscosity
             gamma=P[i,3]
             if drag==0:gamma*=1+1.257*132e-9/P[i,2]
             if drag==1:gamma*=1+.15*Re**.687
@@ -100,6 +100,3 @@ def evolve(G,P,X,S,ref,steps=64,drag=1,flow=0.,coupling=1.,temp=0.,seed=0,phase=
         if it<len(S)*steps:phase+=2*pi*S[it//steps,1]*dt
     if status:y[(max(0,it-1))//(steps//samples):]=np.nan
     return y,np.array([status,it/steps,lo,peak,radius,bottom,phase])
-
-
-

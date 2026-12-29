@@ -46,7 +46,7 @@ def _eval_one(n, A, f, dc, qm_scale, eta_scale, sym_cycles, gain, samples, enc, 
                 prep=100, wash=wash, steps=64, samples=samples, temp=296.0, sigma_um=0.5,
                 tau_ms=tau_ms, v_slots=4, seed_init=13,
                 seed_therm=31000 + seed * 10 + j, seed_cam=41000 + seed * 10 + j,
-                check_bounds=True,
+                check_bounds=True, viscosity=ETA_AIR * eta_scale,
             )
         except ValueError:
             return dict(status=3, MC_lin_corr=np.nan, IPC_nl_corr=np.nan, IPC_tot_corr=np.nan, narma10=np.nan, dxor12=np.nan, PR=np.nan, max_Re=np.nan)
@@ -57,7 +57,7 @@ def _eval_one(n, A, f, dc, qm_scale, eta_scale, sym_cycles, gain, samples, enc, 
 
     rkey = "virtual4" if enc == "time_code" else (f"multi{samples}" if samples > 1 else "coords")
     Xs = [f[rkey] for f in feats]
-    ipc = compute_ipc(Xs, u_splits, wash=wash, max_lag=12, n_surr=12, q=0.999, seed=6100 + seed)
+    ipc = compute_ipc(Xs, u_splits, wash=wash, max_lag=12, n_surr=199, q=0.95, seed=6100 + seed)
     t_all = [make_iid_targets(u, wash) for u in u_splits]
     p_n10, _, _ = fit_ridge(Xs, [t["narma10"][0] for t in t_all])
     p_xor, _, _ = fit_ridge(Xs, [t["dxor_12"][0] for t in t_all])
@@ -154,4 +154,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    if (Path(__file__).resolve().parents[2] / "run_prc04.py").exists():
+        raise SystemExit("Use run_prc04.py with a new run ID to protect the archive.")
     main()

@@ -90,7 +90,7 @@ def _eval_frozen(fr, X_test, u_test, wash):
 
 def _rob_job(args):
     n, pert, level, dev_id, frozen = args
-    rng = np.random.default_rng(130000 + n * 1000 + hash(pert) % 997 + dev_id * 17)
+    rng = np.random.default_rng(130000 + n * 1000 + int.from_bytes(pert.encode(), "little") % 997 + dev_id * 17)
     wash = CFG["wash"]
     sizes = (CFG["train"], CFG["valid"], CFG["test"])
     u_sp = make_uniform_splits(50 + dev_id, sizes=sizes, wash=wash)
@@ -162,20 +162,20 @@ def _rob_job(args):
     for rn in ("coords", "shape9"):
         X_sp = [f[rn] for f in feats]
         mc_fr, n10_fr = _eval_frozen(frozen[rn], X_sp[2], u_sp[2], wash)
-        ipc9 = compute_ipc(X_sp, u_sp, wash=wash, max_lag=10, n_surr=10, q=0.999, seed=17000 + dev_id)
+        ipc9 = compute_ipc(X_sp, u_sp, wash=wash, max_lag=10, n_surr=199, q=0.95, seed=17000 + dev_id)
         p9, _, _ = fit_ridge(X_sp, [t["narma10"][0] for t in t_all])
         n10_9 = eval_metric(p9, t_all[2]["narma10"][0], "reg")
         # Short recalibration (300 training symbols)
         Xs3 = [X_sp[0][:300], X_sp[1], X_sp[2]]
         us3 = [u_sp[0][: 300 + wash], u_sp[1], u_sp[2]]
-        ipc3 = compute_ipc(Xs3, us3, wash=wash, max_lag=10, n_surr=10, q=0.999, seed=18000 + dev_id)
+        ipc3 = compute_ipc(Xs3, us3, wash=wash, max_lag=10, n_surr=199, q=0.95, seed=18000 + dev_id)
         p3, _, _ = fit_ridge(Xs3, [t_all[0]["narma10"][0][:300], t_all[1]["narma10"][0], t_all[2]["narma10"][0]])
         n10_3 = eval_metric(p3, t_all[2]["narma10"][0], "reg")
         rows.append(dict(
             N=n, perturbation=pert, level=level, device=dev_id, readout=rn, status=0,
             MC_frozen=mc_fr, N10_frozen=n10_fr,
-            MC_recal900=ipc9["MC_lin_corr"], N10_recal900=n10_9,
-            MC_recal300=ipc3["MC_lin_corr"], N10_recal300=n10_3,
+            MC_recal900=ipc9["MC_lin_raw"], N10_recal900=n10_9,
+            MC_recal300=ipc3["MC_lin_raw"], N10_recal300=n10_3,
         ))
     return rows
 
@@ -207,7 +207,7 @@ def fps_decimation() -> list[dict]:
             for arr in raw_sp:
                 idx = (np.arange(len(arr)) // stride) * stride
                 Xs.append(arr[idx])
-            ipc = compute_ipc(Xs, u_sp, wash=wash, max_lag=10, n_surr=12, q=0.999, seed=21000 + seed * 10 + stride)
+            ipc = compute_ipc(Xs, u_sp, wash=wash, max_lag=10, n_surr=199, q=0.95, seed=21000 + seed * 10 + stride)
             pn, _, _ = fit_ridge(Xs, [t["narma10"][0] for t in t_all])
             rows.append(dict(kind="fps_decimation", param=fps, seed=seed, MC_lin_corr=ipc["MC_lin_corr"], IPC_nl_corr=ipc["IPC_nl_corr"], narma10=eval_metric(pn, t_all[2]["narma10"][0], "reg")))
 
@@ -223,7 +223,7 @@ def fps_decimation() -> list[dict]:
                 rj = np.random.default_rng(22000 + seed * 100 + j + int(pj_rad * 1000))
                 pos = ys[:, :, :3] + ys[:, :, 3:] * rj.normal(0.0, dt_j, size=(len(ys), 1, 1))
                 Xs_j.append(pos.reshape(len(ys), -1))
-            ipc = compute_ipc(Xs_j, u_sp, wash=wash, max_lag=10, n_surr=12, q=0.999, seed=23000 + seed)
+            ipc = compute_ipc(Xs_j, u_sp, wash=wash, max_lag=10, n_surr=199, q=0.95, seed=23000 + seed)
             pn, _, _ = fit_ridge(Xs_j, [t["narma10"][0] for t in t_all])
             rows.append(dict(kind="phase_jitter_rad", param=pj_rad, seed=seed, MC_lin_corr=ipc["MC_lin_corr"], IPC_nl_corr=ipc["IPC_nl_corr"], narma10=eval_metric(pn, t_all[2]["narma10"][0], "reg")))
     return rows
@@ -261,4 +261,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    if (Path(__file__).resolve().parents[2] / "run_prc04.py").exists():
+        raise SystemExit("Use run_prc04.py with a new run ID to protect the archive.")
     main()

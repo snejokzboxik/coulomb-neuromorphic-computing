@@ -141,7 +141,7 @@ def _job(job):
             Xs.append(ys[:, :, :3].reshape(len(ys), -1))
         if not ok:
             break
-        ipc = compute_ipc(Xs, u_sp, wash=80, max_lag=12, n_surr=12, q=0.999, seed=8100 + seed)
+        ipc = compute_ipc(Xs, u_sp, wash=80, max_lag=12, n_surr=199, q=0.95, seed=8100 + seed)
         t_all = [make_iid_targets(u, 80) for u in u_sp]
         p10, _, _ = fit_ridge(Xs, [t["narma10"][0] for t in t_all])
         mc_list.append(ipc["MC_lin_corr"])
@@ -203,4 +203,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    if (Path(__file__).resolve().parents[2] / "run_prc04.py").exists():
+        raise SystemExit("Use run_prc04.py with a new run ID to protect the archive.")
     main()
